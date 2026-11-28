@@ -1,47 +1,97 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import Button from "../components/ui/Button";
+import Icon from "../components/ui/Icon";
+
+// These use the same query names as our API filters
+const quickFilters = [
+  { label: "Almaty", query: "city=Almaty" },
+  { label: "Astana", query: "city=Astana" },
+  { label: "Scholarships", query: "has_scholarship=true" },
+  { label: "Dormitory", query: "has_dormitory=true" },
+  { label: "English taught", query: "language=English" },
+];
+
+const steps = [
+  {
+    title: "Explore",
+    text: "Search and filter universities by city, tuition, language, dormitory and scholarships.",
+  },
+  {
+    title: "Apply once",
+    text: "Fill in your details, language test score and motivation text one time.",
+  },
+  {
+    title: "Track results",
+    text: "Send to many universities and follow each status on your dashboard.",
+  },
+];
 
 export default function Home() {
+  const [query, setQuery] = useState("");
+  const navigate = useNavigate();
+
+  function handleSearch(event) {
+    event.preventDefault();
+    const text = query.trim();
+    navigate(
+      text ? `/universities?search=${encodeURIComponent(text)}` : "/universities"
+    );
+  }
+
   return (
     <>
       <section className="hero">
-        <h1>One application. Many Kazakhstan universities.</h1>
-        <p>
-          Browse more than 130 universities, write your application once, and
-          send it to as many universities as you want. Follow every decision in
-          one place.
+        <h1>
+          One application.
+          <br />
+          Many Kazakhstan universities.
+        </h1>
+        <p className="hero-subtitle">
+          Browse universities, write your application once, and send it to as
+          many as you want. Follow every decision in one place.
         </p>
-        <div className="hero-actions">
-          <Link to="/universities" className="btn btn-gold">
-            Browse universities
-          </Link>
-          <Link to="/signup" className="btn btn-outline-light">
-            Create account
-          </Link>
+
+        <form className="hero-search" role="search" onSubmit={handleSearch}>
+          <Icon name="search" size="lg" />
+          <input
+            type="search"
+            aria-label="Search universities or cities"
+            placeholder="Search universities or cities"
+            autoComplete="off"
+            enterKeyHint="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <Button variant="primary" type="submit">
+            Search
+          </Button>
+        </form>
+
+        <div className="quick-filters">
+          {quickFilters.map((filter) => (
+            <Link
+              key={filter.label}
+              to={`/universities?${filter.query}`}
+              className="chip"
+            >
+              {filter.label}
+            </Link>
+          ))}
         </div>
       </section>
 
-      <section className="card-grid">
-        <article className="card">
-          <h3>1. Explore</h3>
-          <p>
-            Search and filter universities by city, tuition, language,
-            dormitory and scholarships.
-          </p>
-        </article>
-        <article className="card">
-          <h3>2. Apply once</h3>
-          <p>
-            Fill in your details, language test score and motivation text one
-            time.
-          </p>
-        </article>
-        <article className="card">
-          <h3>3. Track results</h3>
-          <p>
-            Send to many universities and watch each status change on your
-            dashboard.
-          </p>
-        </article>
+      <section className="section">
+        <h2>How it works</h2>
+        <div className="steps">
+          {steps.map((step, index) => (
+            <article key={step.title} className="card">
+              <span className="step-number">{index + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </article>
+          ))}
+        </div>
       </section>
     </>
   );

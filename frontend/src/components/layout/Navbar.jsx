@@ -1,58 +1,61 @@
-import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import useScrolled from "../../hooks/useScrolled";
+import Button from "../ui/Button";
+import Icon from "../ui/Icon";
 
 const links = [
-  { to: "/", label: "Home", end: true },
   { to: "/universities", label: "Universities" },
-  { to: "/about", label: "About" },
-  { to: "/dashboard", label: "Dashboard" },
   { to: "/applications", label: "Applications" },
-  { to: "/profile", label: "Profile" },
+  { to: "/dashboard", label: "Dashboard" },
 ];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-
-  function closeMenu() {
-    setOpen(false);
-  }
+  const scrolled = useScrolled(8);
 
   return (
-    <header className="navbar">
-      <div className="container navbar-inner">
-        <Link to="/" className="brand" onClick={closeMenu}>
-          <span className="brand-dot" aria-hidden="true" />
-          KZ Applications Hub
+    <header className={scrolled ? "topbar scrolled" : "topbar"}>
+      <div className="container topbar-inner">
+        <Link to="/" className="brand">
+          <span className="brand-mark">
+            <Icon name="school" filled />
+          </span>
+          <span>KZ Applications Hub</span>
         </Link>
 
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={open}
-          aria-controls="main-nav"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? "Close" : "Menu"}
-        </button>
-
-        <nav id="main-nav" className={open ? "nav-links open" : "nav-links"}>
+        <nav className="nav-center" aria-label="Main">
           {links.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.end}
-              onClick={closeMenu}
-              className={({ isActive }) =>
-                isActive ? "nav-link active" : "nav-link"
-              }
-            >
+            <NavLink key={link.to} to={link.to} className="nav-link">
               {link.label}
             </NavLink>
           ))}
-          <Link to="/login" className="btn btn-gold" onClick={closeMenu}>
-            Log in
-          </Link>
         </nav>
+
+        <div className="topbar-actions">
+          <Link
+            to="/universities"
+            className="icon-btn only-compact"
+            aria-label="Search universities"
+          >
+            <Icon name="search" size="lg" />
+          </Link>
+          <Link
+            to="/favorites"
+            className="icon-btn only-wide"
+            aria-label="Favorites"
+          >
+            <Icon name="favorite" size="lg" />
+          </Link>
+          <Button to="/login" variant="tonal" className="only-wide">
+            Sign in
+          </Button>
+          <Link
+            to="/login"
+            className="icon-btn only-compact"
+            aria-label="Sign in"
+          >
+            <Icon name="account_circle" size="lg" />
+          </Link>
+        </div>
       </div>
     </header>
   );

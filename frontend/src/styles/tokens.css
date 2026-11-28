@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Color roles: light-dark(LIGHT value, DARK value) ---------- */
+  --bg-canvas: light-dark(#F8FAFD, #131314);
+  --bg-surface: light-dark(#FFFFFF, #1E1F20);
+  --bg-surface-subtle: light-dark(#F1F4F9, #282A2C);
+  --bg-skeleton: light-dark(#EEF2F6, #2F3133);
+
+  --border-hairline: light-dark(#E1E3E1, #37393B);
+  --outline: light-dark(#747775, #8E918F);
+  --border-strong: light-dark(#C4C7C5, #5F6368);
+
+  --text-primary: light-dark(#1F1F1F, #E3E3E3);
+  --text-secondary: light-dark(#444746, #C4C7C5);
+  --text-muted: light-dark(#5F6368, #A8ABAF);
+  --text-disabled: light-dark(#8E918F, #6E7173);
+
+  --accent-primary: light-dark(#0B57D0, #A8C7FA);
+  --accent-primary-hover: light-dark(#0842A0, #D3E3FD);
+  --accent-tonal-bg: light-dark(#D3E3FD, #0842A0);
+  --accent-on-tonal: light-dark(#041E49, #D3E3FD);
+  --on-accent: light-dark(#FFFFFF, #062E6F);
+
+  --danger: light-dark(#C5221F, #F28B82);
+  --success: light-dark(#137333, #81C995);
+  --warning: light-dark(#B06000, #FDD663);
+
+  --scrim: rgba(0, 0, 0, 0.32);
+
+  /* ---------- Status tokens (background + text) ---------- */
+  --status-draft-bg: light-dark(#F1F4F9, #282A2C);
+  --status-draft-text: light-dark(#444746, #C4C7C5);
+  --status-submitted-bg: light-dark(#E8F0FE, #1B3A6B);
+  --status-submitted-text: light-dark(#1967D2, #A8C7FA);
+  --status-review-bg: light-dark(#FEF7E0, #4A3A12);
+  --status-review-text: light-dark(#B06000, #FDD663);
+  --status-accepted-bg: light-dark(#E6F4EA, #153D24);
+  --status-accepted-text: light-dark(#137333, #81C995);
+  --status-rejected-bg: light-dark(#FCE8E6, #5C1F1B);
+  --status-rejected-text: light-dark(#C5221F, #F28B82);
+  --status-withdrawn-bg: light-dark(#F1F4F9, #282A2C);
+  --status-withdrawn-text: light-dark(#747775, #8E918F);
+
+  /* ---------- Shape ---------- */
+  --radius-xs: 8px;
+  --radius-input: 12px;
+  --radius-card: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---------- Elevation ---------- */
+  --shadow-hover: 0 2px 8px rgba(31, 31, 31, 0.06);
+  --shadow-search: 0 1px 4px rgba(31, 31, 31, 0.08);
+  --shadow-sticky: 0 1px 3px rgba(31, 31, 31, 0.08);
+  --shadow-floating: 0 4px 16px rgba(31, 31, 31, 0.1);
+
+  /* ---------- Motion ---------- */
+  --dur-fast: 100ms;
+  --dur-base: 180ms;
+  --dur-slow: 280ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  /* ---------- Z-index ---------- */
+  --z-sticky: 10;
+  --z-dropdown: 20;
+  --z-drawer: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+
+  /* ---------- Font ---------- */
+  --font-sans: "Roboto", "Inter", "Noto Sans", -apple-system, BlinkMacSystemFont,
+    sans-serif;
+}
+
+/* Manual theme override (used by the Profile page later) */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

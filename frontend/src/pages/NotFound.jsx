@@ -1,13 +1,18 @@
-import { Link } from "react-router-dom";
+import Button from "../components/ui/Button";
+import StateMessage from "../components/ui/StateMessage";
 
 export default function NotFound() {
   return (
-    <section className="center-block">
-      <h1>404</h1>
-      <p>Sorry, this page does not exist.</p>
-      <Link to="/" className="btn btn-primary">
-        Go to home
-      </Link>
-    </section>
+    <StateMessage
+      icon="search_off"
+      title="Page not found"
+      action={
+        <Button variant="primary" to="/">
+          Go to home
+        </Button>
+      }
+    >
+      The page you are looking for does not exist or was moved.
+    </StateMessage>
   );
 }
