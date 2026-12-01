@@ -63,17 +63,17 @@
 - [x] 13.5 Merge guest favorites into the account after login/signup
 - [x] 13.6 Favorite button on cards and details page
 - [x] 13.7 Favorites page (list, remove, empty state)
-- [ ] 13.8 Commit
+- [x] 13.8 Commit
 
 ### 14. Applications + Send
-- [ ] 14.1 `applicationService` (list, get, create, update, delete, send) + `submissionService`
-- [ ] 14.2 `useApplications` hook (clears the cache after changes)
-- [ ] 14.3 Applications list with loading, error, empty states
-- [ ] 14.4 Create / edit form with validation (full name, nationality, birth date, education, test + score, motivation)
-- [ ] 14.5 Delete with confirmation + success messages
-- [ ] 14.6 Send screen: choose universities (and optional program for each)
-- [ ] 14.7 Show the result ("Sent to 5 universities", skipped ones)
-- [ ] 14.8 List of submissions with status badges
+- [x] 14.1 `applicationService` (list, get, create, update, delete, send) + `submissionService`
+- [x] 14.2 `useApplications` hook (clears the cache after changes)
+- [x] 14.3 Applications list with loading, error, empty states
+- [x] 14.4 Create / edit form with validation (full name, nationality, birth date, education, test + score, motivation)
+- [x] 14.5 Delete with confirmation + success messages
+- [x] 14.6 Send screen: choose universities (and optional program for each)
+- [x] 14.7 Show the result ("Sent to 5 universities", skipped ones)
+- [x] 14.8 List of submissions with status badges
 - [ ] 14.9 Commit
 
 ### 15. Dashboard + Profile
