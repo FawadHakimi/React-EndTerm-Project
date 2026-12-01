@@ -53,16 +53,16 @@
 - [x] 12.6 University cards + pagination
 - [x] 12.7 Loading, error and empty states
 - [x] 12.8 Check: no duplicate requests, refresh and back button keep the filters
-- [ ] 12.9 Commit
+- [x] 12.9 Commit
 
 ### 13. University details + favorites
-- [ ] 13.1 Details page: 7+ fields + list of programs
-- [ ] 13.2 Loading, error and invalid-ID ("university not found") states
-- [ ] 13.3 `favoriteService` (list, add, remove, sync) + guest favorites in `storageService`
-- [ ] 13.4 `FavoritesProvider` context + `useFavorites` hook
-- [ ] 13.5 Merge guest favorites into the account after login/signup
-- [ ] 13.6 Favorite button on cards and details page
-- [ ] 13.7 Favorites page (list, remove, empty state)
+- [x] 13.1 Details page: 7+ fields + list of programs
+- [x] 13.2 Loading, error and invalid-ID ("university not found") states
+- [x] 13.3 `favoriteService` (list, add, remove, sync) + guest favorites in `storageService`
+- [x] 13.4 `FavoritesProvider` context + `useFavorites` hook
+- [x] 13.5 Merge guest favorites into the account after login/signup
+- [x] 13.6 Favorite button on cards and details page
+- [x] 13.7 Favorites page (list, remove, empty state)
 - [ ] 13.8 Commit
 
 ### 14. Applications + Send

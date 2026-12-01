@@ -738,3 +738,56 @@ select.field-input {
     display: none;
   }
 }
+
+/* ---------- Favorite (heart) button ---------- */
+.fav-btn.is-saved {
+  color: var(--danger);
+}
+
+.fav-btn:disabled {
+  cursor: progress;
+}
+
+.banner-info {
+  margin-bottom: var(--space-5);
+}
+
+.banner a {
+  color: inherit;
+  font-weight: 500;
+}
+
+/* ---------- Toast (short messages at the bottom) ---------- */
+.toast {
+  position: fixed;
+  right: 0;
+  bottom: calc(80px + var(--space-4) + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(560px, calc(100% - 2 * var(--margin)));
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: var(--radius-input);
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  font: 400 14px/20px var(--font-sans);
+  box-shadow: var(--shadow-floating);
+}
+
+.toast > span {
+  flex: 1;
+  text-align: left;
+}
+
+.toast .icon-btn {
+  color: inherit;
+}
+
+@media (min-width: 840px) {
+  .toast {
+    bottom: var(--space-6);
+  }
+}

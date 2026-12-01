@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
+import useFavorites from "../../hooks/useFavorites";
 import useOnlineStatus from "../../hooks/useOnlineStatus";
 import Icon from "../ui/Icon";
 import Loader from "../ui/Loader";
@@ -9,6 +10,7 @@ import Navbar from "./Navbar";
 
 export default function MainLayout() {
   const isOnline = useOnlineStatus();
+  const { notice, clearNotice } = useFavorites();
 
   return (
     <div className="app-shell">
@@ -30,6 +32,16 @@ export default function MainLayout() {
           <Outlet />
         </Suspense>
       </main>
+
+      {notice && (
+        <div className="toast" role="alert">
+          <Icon name="error" />
+          <span>{notice}</span>
+          <button type="button" className="icon-btn" aria-label="Dismiss" onClick={clearNotice}>
+            <Icon name="close" />
+          </button>
+        </div>
+      )}
 
       <Footer />
       <BottomNav />

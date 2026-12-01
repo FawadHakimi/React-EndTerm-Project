@@ -1,5 +1,6 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Card from "../ui/Card";
+import FavoriteButton from "./FavoriteButton";
 import Icon from "../ui/Icon";
 import {
   formatMoney,
@@ -9,21 +10,32 @@ import {
 } from "../../utils/format";
 
 export default function UniversityCard({ university }) {
+  const location = useLocation();
+
   return (
     <Card as="article" interactive className="uni-card">
       <div className="uni-card-head">
         <h3 className="uni-card-title">
-          {/* The link is stretched over the whole card (see .card-link) */}
-          <Link to={`/universities/${university.id}`} className="card-link">
+          {/* The link is stretched over the whole card (see .card-link).
+              `fromList` lets the details page link back to the same filters. */}
+          <Link
+            to={`/universities/${university.id}`}
+            state={{ fromList: location.pathname === "/universities" ? location.search : "" }}
+            className="card-link"
+          >
             {university.name}
           </Link>
         </h3>
-        <span className="tag">{labelFor(UNIVERSITY_TYPE_LABELS, university.type)}</span>
+        {/* .card-controls sits above the stretched link, so it stays clickable */}
+        <div className="card-controls">
+          <FavoriteButton university={university} />
+        </div>
       </div>
 
       <p className="uni-card-city">
         <Icon name="location_on" />
         {university.city}
+        <span className="tag">{labelFor(UNIVERSITY_TYPE_LABELS, university.type)}</span>
       </p>
 
       <dl className="uni-card-facts">

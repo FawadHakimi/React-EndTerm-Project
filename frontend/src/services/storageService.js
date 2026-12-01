@@ -3,6 +3,7 @@ const KEYS = {
   access: "kzhub.access",
   refresh: "kzhub.refresh",
   user: "kzhub.user",
+  guestFavorites: "kzhub.guestFavorites",
 };
 
 function readRaw(key) {
@@ -66,6 +67,19 @@ const storageService = {
     removeRaw(KEYS.access);
     removeRaw(KEYS.refresh);
     removeRaw(KEYS.user);
+  },
+
+  // Guest favorites: a list of university objects saved on this device.
+  // They are merged into the account after login, then removed.
+  getGuestFavorites() {
+    const list = this.getJSON(KEYS.guestFavorites, []);
+    return Array.isArray(list) ? list.filter((item) => item && Number.isInteger(item.id)) : [];
+  },
+  setGuestFavorites(list) {
+    this.setJSON(KEYS.guestFavorites, list);
+  },
+  clearGuestFavorites() {
+    removeRaw(KEYS.guestFavorites);
   },
 };
 
