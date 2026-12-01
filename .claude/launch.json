@@ -1,0 +1,37 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend-local",
+      "runtimeExecutable": "D:\\KBTU\\7th Semester\\JS Framework React Sergeyeva\\End-term Project\\kz-hub\\backend\\venv\\Scripts\\python.exe",
+      "runtimeArgs": [
+        "D:\\KBTU\\7th Semester\\JS Framework React Sergeyeva\\End-term Project\\kz-hub\\backend\\manage.py",
+        "runserver",
+        "127.0.0.1:8000",
+        "--noreload"
+      ],
+      "env": {
+        "CORS_ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5180,http://127.0.0.1:5180"
+      },
+      "port": 8000
+    },
+    {
+      "name": "frontend-local-api",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "D:\\KBTU\\7th Semester\\JS Framework React Sergeyeva\\End-term Project\\kz-hub\\frontend",
+        "run",
+        "dev",
+        "--",
+        "--mode",
+        "localapi",
+        "--port",
+        "5180",
+        "--strictPort"
+      ],
+      "port": 5180,
+      "autoPort": false
+    }
+  ]
+}

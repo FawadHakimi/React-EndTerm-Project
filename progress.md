@@ -1,0 +1,108 @@
+# Project Progress
+
+## Overview
+- **Backend:** Completed and deployed online.
+- **Frontend (React):** In progress (setup done, authentication half done).
+- **Deadline:** Thursday, December 3, 2026, 1:00 PM (Almaty time).
+
+---
+
+## Backend (Completed)
+- [x] 1. Set up the backend project
+- [x] 2. Create the database models
+- [x] 3. Fill the database with 130+ universities
+- [x] 4. Authentication API (signup, login)
+- [x] 5. Universities API (search, filters, sorting, pages)
+- [x] 6. Applications CRUD + favorites API
+- [x] 7. The “Send” feature + status changes over time
+- [x] 8. Deploy the backend online
+
+---
+
+## Frontend (React) — In Progress
+### 9. Setup (Completed)
+- [x] 9.1 Vite + React project, folders (`pages/`, `components/`, `hooks/`, `services/`, `context/`, `styles/`)
+- [x] 9.2 Router with shared layout (navbar, footer, bottom nav), nested `/universities/:id`, 404 page
+- [x] 9.3 Lazy loading for 4 pages (Details, Dashboard, Applications, Profile)
+- [x] 9.4 Design system (tokens, base styles, Button, Loader, StateMessage, StatusBadge, Icon)
+
+### 10. Authentication
+- [x] 10.1 `apiClient` (base URL, JWT header, auto token refresh, `ApiError`)
+- [x] 10.2 `storageService` + `authService` (only place that uses `localStorage`)
+- [x] 10.3 `AuthProvider` context (`user`, `loading`, `error`) + `useAuth` hook
+- [x] 10.4 Login page with validation (`useValidatedForm`, `TextField`, validators)
+- [x] 10.5 Protected routes redirect to Login and come back after login
+- [x] 10.6 User menu in navbar (logout), basic Profile info
+- [x] 10.7 Signup page: email, name, password, confirm password, with the same password rules as Django (8+ chars, a number, a special character)
+- [x] 10.8 Show server errors on Signup (e.g. "email already used")
+- [x] 10.9 Test: signup → logout → login → refresh page keeps session
+- [ ] 10.10 Commit authentication
+
+### 11. Shared hooks and components
+- [ ] 11.1 `useDebounce` hook (~400 ms)
+- [ ] 11.2 `useFetch` hook (data / loading / error, cancels old requests with `AbortController`)
+- [ ] 11.3 Small in-memory cache for list requests in `services/`, with a `clear` function for after changes
+- [ ] 11.4 Missing UI components: `Card`, `Input` (or reuse `TextField`), `ErrorMessage`, `EmptyState`
+
+### 12. Universities list
+- [ ] 12.1 `universityService` (`getUniversities(params)`, `getUniversity(id)`, `getFilterOptions()`)
+- [ ] 12.2 `useUniversities` hook: reads/writes all values with `useSearchParams` (search, filters, ordering, page)
+- [ ] 12.3 Search input with debounce
+- [ ] 12.4 Filters: city, type, language, min/max tuition, dormitory, scholarship, degree level
+- [ ] 12.5 Sorting dropdown (name, tuition, students, founded)
+- [ ] 12.6 University cards + pagination
+- [ ] 12.7 Loading, error and empty states
+- [ ] 12.8 Check: no duplicate requests, refresh and back button keep the filters
+- [ ] 12.9 Commit
+
+### 13. University details + favorites
+- [ ] 13.1 Details page: 7+ fields + list of programs
+- [ ] 13.2 Loading, error and invalid-ID ("university not found") states
+- [ ] 13.3 `favoriteService` (list, add, remove, sync) + guest favorites in `storageService`
+- [ ] 13.4 `FavoritesProvider` context + `useFavorites` hook
+- [ ] 13.5 Merge guest favorites into the account after login/signup
+- [ ] 13.6 Favorite button on cards and details page
+- [ ] 13.7 Favorites page (list, remove, empty state)
+- [ ] 13.8 Commit
+
+### 14. Applications + Send
+- [ ] 14.1 `applicationService` (list, get, create, update, delete, send) + `submissionService`
+- [ ] 14.2 `useApplications` hook (clears the cache after changes)
+- [ ] 14.3 Applications list with loading, error, empty states
+- [ ] 14.4 Create / edit form with validation (full name, nationality, birth date, education, test + score, motivation)
+- [ ] 14.5 Delete with confirmation + success messages
+- [ ] 14.6 Send screen: choose universities (and optional program for each)
+- [ ] 14.7 Show the result ("Sent to 5 universities", skipped ones)
+- [ ] 14.8 List of submissions with status badges
+- [ ] 14.9 Commit
+
+### 15. Dashboard + Profile
+- [ ] 15.1 Dashboard stats: total applications, total submissions, acceptance rate, favorites count
+- [ ] 15.2 Breakdown by status (clickable)
+- [ ] 15.3 Breakdown by city (clickable)
+- [ ] 15.4 Clicking opens the filtered list of submissions (URL params)
+- [ ] 15.5 Profile: add activity (favorites, applications, submissions)
+- [ ] 15.6 Commit
+
+### 16. PWA + offline
+- [ ] 16.1 Install `vite-plugin-pwa`, add manifest (`name`, icons, `display: standalone`)
+- [ ] 16.2 App icons (192 and 512 px)
+- [ ] 16.3 Caching: network-first for API, cache-first for static files
+- [ ] 16.4 Offline fallback page
+- [ ] 16.5 Online/offline indicator in navbar (uses `useOnlineStatus`)
+- [ ] 16.6 Check: visited universities open offline
+- [ ] 16.7 Commit
+
+### 17. Deploy and finish
+- [ ] 17.1 Deploy frontend to Vercel with `VITE_API_URL`
+- [ ] 17.2 Add the Vercel URL to backend `CORS_ALLOWED_ORIGINS` on Render
+- [ ] 17.3 Test the full workflow on the live site (signup → browse → favorite → application → send → dashboard)
+- [ ] 17.4 Test PWA on the live site: install, offline, reconnect
+- [ ] 17.5 Write `README.md`: description, setup, environment variables, data models, API list, features
+- [ ] 17.6 Fix bugs found during testing
+- [ ] 17.7 Wake up the backend before the defense, final commit and submit before 1:00 PM
+
+### 18. Bonus (only if time is left)
+- [ ] 18.1 Compare universities side by side
+- [ ] 18.2 Dark mode
+- [ ] 18.3 Backend tests in `backend/api/tests.py` / Vitest for hooks

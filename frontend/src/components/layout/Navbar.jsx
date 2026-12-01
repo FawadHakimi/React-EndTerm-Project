@@ -1,7 +1,9 @@
 import { Link, NavLink } from "react-router-dom";
+import useAuth from "../../hooks/useAuth";
 import useScrolled from "../../hooks/useScrolled";
 import Button from "../ui/Button";
 import Icon from "../ui/Icon";
+import UserMenu from "./UserMenu";
 
 const links = [
   { to: "/universities", label: "Universities" },
@@ -11,6 +13,7 @@ const links = [
 
 export default function Navbar() {
   const scrolled = useScrolled(8);
+  const { user } = useAuth();
 
   return (
     <header className={scrolled ? "topbar scrolled" : "topbar"}>
@@ -38,23 +41,22 @@ export default function Navbar() {
           >
             <Icon name="search" size="lg" />
           </Link>
-          <Link
-            to="/favorites"
-            className="icon-btn only-wide"
-            aria-label="Favorites"
-          >
+          <Link to="/favorites" className="icon-btn only-wide" aria-label="Favorites">
             <Icon name="favorite" size="lg" />
           </Link>
-          <Button to="/login" variant="tonal" className="only-wide">
-            Sign in
-          </Button>
-          <Link
-            to="/login"
-            className="icon-btn only-compact"
-            aria-label="Sign in"
-          >
-            <Icon name="account_circle" size="lg" />
-          </Link>
+
+          {user ? (
+            <UserMenu />
+          ) : (
+            <>
+              <Button to="/login" variant="tonal" className="only-wide">
+                Sign in
+              </Button>
+              <Link to="/login" className="icon-btn only-compact" aria-label="Sign in">
+                <Icon name="account_circle" size="lg" />
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </header>
