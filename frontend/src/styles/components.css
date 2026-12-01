@@ -600,9 +600,12 @@ textarea.field-input {
 }
 
 .profile-card {
-  max-width: 560px;
-  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
 }
+
 /* ---------- Select fields ---------- */
 select.field-input {
   appearance: none;

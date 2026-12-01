@@ -74,14 +74,14 @@
 - [x] 14.6 Send screen: choose universities (and optional program for each)
 - [x] 14.7 Show the result ("Sent to 5 universities", skipped ones)
 - [x] 14.8 List of submissions with status badges
-- [ ] 14.9 Commit
+- [x] 14.9 Commit
 
 ### 15. Dashboard + Profile
-- [ ] 15.1 Dashboard stats: total applications, total submissions, acceptance rate, favorites count
-- [ ] 15.2 Breakdown by status (clickable)
-- [ ] 15.3 Breakdown by city (clickable)
-- [ ] 15.4 Clicking opens the filtered list of submissions (URL params)
-- [ ] 15.5 Profile: add activity (favorites, applications, submissions)
+- [x] 15.1 Dashboard stats: total applications, total submissions, acceptance rate, favorites count
+- [x] 15.2 Breakdown by status (clickable)
+- [x] 15.3 Breakdown by city (clickable)
+- [x] 15.4 Clicking opens the filtered list of submissions (URL params)
+- [x] 15.5 Profile: add activity (favorites, applications, submissions)
 - [ ] 15.6 Commit
 
 ### 16. PWA + offline
