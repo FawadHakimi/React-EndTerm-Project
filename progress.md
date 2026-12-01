@@ -45,14 +45,14 @@
 - [x] 11.4 Missing UI components: `Card`, `Input` (or reuse `TextField`), `ErrorMessage`, `EmptyState`
 
 ### 12. Universities list
-- [ ] 12.1 `universityService` (`getUniversities(params)`, `getUniversity(id)`, `getFilterOptions()`)
-- [ ] 12.2 `useUniversities` hook: reads/writes all values with `useSearchParams` (search, filters, ordering, page)
-- [ ] 12.3 Search input with debounce
-- [ ] 12.4 Filters: city, type, language, min/max tuition, dormitory, scholarship, degree level
-- [ ] 12.5 Sorting dropdown (name, tuition, students, founded)
-- [ ] 12.6 University cards + pagination
-- [ ] 12.7 Loading, error and empty states
-- [ ] 12.8 Check: no duplicate requests, refresh and back button keep the filters
+- [x] 12.1 `universityService` (`getUniversities(params)`, `getUniversity(id)`, `getFilterOptions()`)
+- [x] 12.2 `useUniversities` hook: reads/writes all values with `useSearchParams` (search, filters, ordering, page)
+- [x] 12.3 Search input with debounce
+- [x] 12.4 Filters: city, type, language, min/max tuition, dormitory, scholarship, degree level
+- [x] 12.5 Sorting dropdown (name, tuition, students, founded)
+- [x] 12.6 University cards + pagination
+- [x] 12.7 Loading, error and empty states
+- [x] 12.8 Check: no duplicate requests, refresh and back button keep the filters
 - [ ] 12.9 Commit
 
 ### 13. University details + favorites
