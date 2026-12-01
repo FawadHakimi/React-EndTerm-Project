@@ -91,14 +91,14 @@
 - [x] 16.4 Offline fallback page
 - [x] 16.5 Online/offline indicator in navbar (uses `useOnlineStatus`)
 - [x] 16.6 Check: visited universities open offline
-- [ ] 16.7 Commit
+- [x] 16.7 Commit
 
 ### 17. Deploy and finish
 - [ ] 17.1 Deploy frontend to Vercel with `VITE_API_URL`
 - [ ] 17.2 Add the Vercel URL to backend `CORS_ALLOWED_ORIGINS` on Render
 - [ ] 17.3 Test the full workflow on the live site (signup → browse → favorite → application → send → dashboard)
 - [ ] 17.4 Test PWA on the live site: install, offline, reconnect
-- [ ] 17.5 Write `README.md`: description, setup, environment variables, data models, API list, features
+- [x] 17.5 Write `README.md`: description, setup, environment variables, data models, API list, features
 - [ ] 17.6 Fix bugs found during testing
 - [ ] 17.7 Wake up the backend before the defense, final commit and submit before 1:00 PM
 
