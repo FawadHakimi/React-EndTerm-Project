@@ -1,3 +1,4 @@
+import { clearCache } from "./cacheService";
 import storageService from "./storageService";
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -46,6 +47,7 @@ function toNetworkError(error) {
 
 function expireSession() {
   storageService.clearSession();
+  clearCache();
   window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT));
 }
 

@@ -1,7 +1,10 @@
 import { request } from "./apiClient";
+import { clearCache } from "./cacheService";
 import storageService from "./storageService";
 
 function saveSession(data) {
+  clearCache(); // never show cached data of a previous user
+
   storageService.setTokens({ access: data.access, refresh: data.refresh });
   storageService.setUser(data.user);
 }
@@ -31,6 +34,7 @@ export async function login({ email, password }) {
 
 export function logout() {
   storageService.clearSession();
+  clearCache();
 }
 
 export async function fetchCurrentUser() {

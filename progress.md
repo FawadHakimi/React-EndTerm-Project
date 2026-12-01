@@ -36,13 +36,13 @@
 - [x] 10.7 Signup page: email, name, password, confirm password, with the same password rules as Django (8+ chars, a number, a special character)
 - [x] 10.8 Show server errors on Signup (e.g. "email already used")
 - [x] 10.9 Test: signup → logout → login → refresh page keeps session
-- [ ] 10.10 Commit authentication
+- [x] 10.10 Commit authentication
 
 ### 11. Shared hooks and components
-- [ ] 11.1 `useDebounce` hook (~400 ms)
-- [ ] 11.2 `useFetch` hook (data / loading / error, cancels old requests with `AbortController`)
-- [ ] 11.3 Small in-memory cache for list requests in `services/`, with a `clear` function for after changes
-- [ ] 11.4 Missing UI components: `Card`, `Input` (or reuse `TextField`), `ErrorMessage`, `EmptyState`
+- [x] 11.1 `useDebounce` hook (~400 ms)
+- [x] 11.2 `useFetch` hook (data / loading / error, cancels old requests with `AbortController`)
+- [x] 11.3 Small in-memory cache for list requests in `services/`, with a `clear` function for after changes
+- [x] 11.4 Missing UI components: `Card`, `Input` (or reuse `TextField`), `ErrorMessage`, `EmptyState`
 
 ### 12. Universities list
 - [ ] 12.1 `universityService` (`getUniversities(params)`, `getUniversity(id)`, `getFilterOptions()`)
