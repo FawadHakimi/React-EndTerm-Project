@@ -32,6 +32,22 @@
       ],
       "port": 5180,
       "autoPort": false
+    },
+    {
+      "name": "frontend-preview-local",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "D:\\KBTU\\7th Semester\\JS Framework React Sergeyeva\\End-term Project\\kz-hub\\frontend",
+        "run",
+        "preview",
+        "--",
+        "--port",
+        "5180",
+        "--strictPort"
+      ],
+      "port": 5180,
+      "autoPort": false
     }
   ]
 }

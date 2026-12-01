@@ -82,15 +82,15 @@
 - [x] 15.3 Breakdown by city (clickable)
 - [x] 15.4 Clicking opens the filtered list of submissions (URL params)
 - [x] 15.5 Profile: add activity (favorites, applications, submissions)
-- [ ] 15.6 Commit
+- [x] 15.6 Commit
 
 ### 16. PWA + offline
-- [ ] 16.1 Install `vite-plugin-pwa`, add manifest (`name`, icons, `display: standalone`)
-- [ ] 16.2 App icons (192 and 512 px)
-- [ ] 16.3 Caching: network-first for API, cache-first for static files
-- [ ] 16.4 Offline fallback page
-- [ ] 16.5 Online/offline indicator in navbar (uses `useOnlineStatus`)
-- [ ] 16.6 Check: visited universities open offline
+- [x] 16.1 Install `vite-plugin-pwa`, add manifest (`name`, icons, `display: standalone`)
+- [x] 16.2 App icons (192 and 512 px)
+- [x] 16.3 Caching: network-first for API, cache-first for static files
+- [x] 16.4 Offline fallback page
+- [x] 16.5 Online/offline indicator in navbar (uses `useOnlineStatus`)
+- [x] 16.6 Check: visited universities open offline
 - [ ] 16.7 Commit
 
 ### 17. Deploy and finish

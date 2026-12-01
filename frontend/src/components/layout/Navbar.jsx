@@ -11,7 +11,7 @@ const links = [
   { to: "/dashboard", label: "Dashboard" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ isOnline = true }) {
   const scrolled = useScrolled(8);
   const { user } = useAuth();
 
@@ -34,6 +34,13 @@ export default function Navbar() {
         </nav>
 
         <div className="topbar-actions">
+          {/* Online/offline indicator: icon + text, never color alone */}
+          {!isOnline && (
+            <span className="offline-chip" role="status" title="Offline: showing saved data">
+              <Icon name="cloud_off" />
+              <span>Offline</span>
+            </span>
+          )}
           <Link
             to="/universities"
             className="icon-btn only-compact"

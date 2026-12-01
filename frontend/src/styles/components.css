@@ -835,3 +835,7 @@ select.field-input {
   margin: -6px -8px -6px 0;
   color: inherit;
 }
+
+.toast-success .icon {
+  color: var(--success);
+}
