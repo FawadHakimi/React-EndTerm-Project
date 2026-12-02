@@ -72,6 +72,14 @@ export default function AuthProvider({ children }) {
     }
   }, []);
 
+  // Errors stay with the Google button (they are not email/password errors)
+  const loginWithGoogle = useCallback(async () => {
+    setError(null);
+    const result = await authService.loginWithGoogle();
+    setUser(result.user);
+    return result;
+  }, []);
+
   const logout = useCallback(() => {
     authService.logout();
     setUser(null);
@@ -88,10 +96,11 @@ export default function AuthProvider({ children }) {
       isAuthenticated: Boolean(user),
       login,
       signup,
+      loginWithGoogle,
       logout,
       clearError,
     }),
-    [user, loading, error, login, signup, logout, clearError]
+    [user, loading, error, login, signup, loginWithGoogle, logout, clearError]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

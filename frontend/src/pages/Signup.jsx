@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
+import GoogleSignInButton from "../components/auth/GoogleSignInButton";
 import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon";
 import TextField from "../components/ui/TextField";
@@ -100,6 +101,8 @@ export default function Signup() {
         <p className="muted">
           One account, one application, many universities in Kazakhstan.
         </p>
+
+        <GoogleSignInButton label="Sign up with Google" />
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           {bannerMessage && (

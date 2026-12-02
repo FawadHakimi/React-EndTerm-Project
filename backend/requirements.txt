@@ -8,3 +8,7 @@ gunicorn
 whitenoise
 dj-database-url
 python-dotenv
+# Google sign-in: checks Firebase ID tokens. 2.40.x still falls back to pure-Python
+# RSA when the native "cryptography" library cannot load (as on the dev PC).
+google-auth>=2.30,<2.41
+requests

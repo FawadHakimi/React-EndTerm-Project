@@ -1,5 +1,6 @@
 import { request } from "./apiClient";
 import { clearCache } from "./cacheService";
+import { getGoogleIdToken } from "./firebaseAuth";
 import storageService from "./storageService";
 
 function saveSession(data) {
@@ -30,6 +31,18 @@ export async function login({ email, password }) {
   });
   saveSession(data);
   return data.user;
+}
+
+// Google (Firebase) sign-in. Creates the account the first time.
+// Returns { user, created }.
+export async function loginWithGoogle() {
+  const idToken = await getGoogleIdToken();
+  const data = await request("/auth/google/", {
+    method: "POST",
+    body: { id_token: idToken },
+  });
+  saveSession(data);
+  return { user: data.user, created: data.created };
 }
 
 export function logout() {
