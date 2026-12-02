@@ -4,6 +4,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from api.models import University, Program
+from api.rankings import rank_for
 
 # (name, city, type)
 REAL_UNIVERSITIES = [
@@ -242,6 +243,7 @@ class Command(BaseCommand):
                 students_count=students,
                 website="",
                 description=description,
+                rank=rank_for(name),
             )
 
             language_options = languages.split(",")

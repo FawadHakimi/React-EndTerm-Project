@@ -5,6 +5,10 @@
 }
 
 html {
+  /* Always keep space for the scrollbar, so switching between a short page and
+     a long page never moves the layout sideways */
+  scrollbar-gutter: stable;
+  overflow-y: scroll;
   scroll-padding-top: 80px; /* focus is never hidden under the sticky navbar */
   -webkit-text-size-adjust: 100%;
 }

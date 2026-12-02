@@ -17,6 +17,7 @@ const UniversityDetails = lazy(() => import("./pages/UniversityDetails"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Applications = lazy(() => import("./pages/Applications"));
 const Profile = lazy(() => import("./pages/Profile"));
+const Compare = lazy(() => import("./pages/Compare"));
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="login" element={<Login />} />
         <Route path="signup" element={<Signup />} />
         <Route path="favorites" element={<Favorites />} />
+        <Route path="compare" element={<Compare />} />
 
         {/* Nested route: /universities and /universities/:id */}
         <Route path="universities">

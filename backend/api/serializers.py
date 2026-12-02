@@ -6,6 +6,7 @@ from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 from .models import Application, Favorite, Program, Submission, University
+from .rankings import UNRANKED
 
 User = get_user_model()
 
@@ -89,6 +90,7 @@ class ProgramSerializer(serializers.ModelSerializer):
 
 class UniversityListSerializer(serializers.ModelSerializer):
     languages = serializers.SerializerMethodField()
+    rank = serializers.SerializerMethodField()
 
     class Meta:
         model = University
@@ -103,10 +105,15 @@ class UniversityListSerializer(serializers.ModelSerializer):
             "has_dormitory",
             "has_scholarships",
             "students_count",
+            "rank",
         ]
 
     def get_languages(self, obj):
         return obj.languages.split(",")
+
+    def get_rank(self, obj):
+        # null for universities that are not in the famous list
+        return None if obj.rank >= UNRANKED else obj.rank
 
 
 class UniversityDetailSerializer(UniversityListSerializer):
@@ -131,15 +138,67 @@ class ApplicationSerializer(serializers.ModelSerializer):
             "full_name",
             "nationality",
             "date_of_birth",
+            "passport_number",
+            "phone_number",
             "education_level",
+            "school_name",
+            "graduation_year",
+            "gpa",
+            "gpa_scale",
             "language_test",
             "language_score",
             "motivation_text",
+            "extracurricular_activities",
             "submissions_count",
             "created_at",
             "updated_at",
         ]
         read_only_fields = ["id", "created_at", "updated_at"]
+        # The database allows empty values only for old records; new data must have them
+        extra_kwargs = {
+            "graduation_year": {"required": True, "allow_null": False},
+            "gpa": {"required": True, "allow_null": False},
+            "passport_number": {"required": True, "allow_blank": False},
+            "phone_number": {"required": True, "allow_blank": False},
+            "school_name": {"required": True, "allow_blank": False},
+        }
+
+    def validate_passport_number(self, value):
+        value = re.sub(r"\s", "", value).upper()
+        if not re.fullmatch(r"[A-Z0-9]{6,12}", value):
+            raise serializers.ValidationError(
+                "Passport number must be 6-12 letters or digits."
+            )
+        return value
+
+    def validate_phone_number(self, value):
+        value = value.strip()
+        digits = re.sub(r"\D", "", value)
+        if not re.fullmatch(r"\+?[0-9 ()-]+", value) or not 7 <= len(digits) <= 15:
+            raise serializers.ValidationError(
+                "Enter a valid phone number, for example +7 701 123 4567."
+            )
+        return value
+
+    def validate_school_name(self, value):
+        value = value.strip()
+        if len(value) < 2:
+            raise serializers.ValidationError("School name is too short.")
+        return value
+
+    def validate_graduation_year(self, value):
+        this_year = date.today().year
+        if not 1950 <= value <= this_year + 1:
+            raise serializers.ValidationError(
+                f"Graduation year must be between 1950 and {this_year + 1}."
+            )
+        return value
+
+    def validate_extracurricular_activities(self, value):
+        value = value.strip()
+        if len(value) > 2000:
+            raise serializers.ValidationError("Please keep it under 2000 characters.")
+        return value
 
     def validate_full_name(self, value):
         value = value.strip()
@@ -173,6 +232,15 @@ class ApplicationSerializer(serializers.ModelSerializer):
         score = attrs.get("language_score")
         if score is None:
             score = getattr(self.instance, "language_score", None)
+
+        scale = attrs.get("gpa_scale") or getattr(self.instance, "gpa_scale", "4")
+        gpa = attrs.get("gpa")
+        if gpa is None:
+            gpa = getattr(self.instance, "gpa", None)
+        if gpa is not None and not (0 <= gpa <= int(scale)):
+            raise serializers.ValidationError(
+                {"gpa": f"GPA must be between 0 and {scale} on this scale."}
+            )
 
         if test and score is not None:
             if test == "ielts" and not (0 <= score <= 9):

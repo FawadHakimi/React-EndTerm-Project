@@ -1,50 +1,102 @@
 :root {
   color-scheme: light dark;
 
+  /* ---------- Palette ----------
+     Inspired by aseelapp.com: a calm steel blue, blue-gray washes, white cards
+     and navy-gray text. One blue, cool grays for light mode, a matching
+     blue-black ramp for dark mode, and one red used only for errors and delete.
+     Every color role below is taken from this palette. */
+  --blue-50: #ECF4F8;
+  --blue-100: #DAEAF2;
+  --blue-200: #B5D3E4;
+  --blue-300: #85B9D6;
+  --blue-500: #2E7FB0;
+  --blue-600: #106090;
+  --blue-700: #0A4062;
+  --blue-900: #062A40;
+
+  --gray-0: #FFFFFF;
+  --gray-25: #F6F9FB;
+  --gray-50: #ECF2F6;
+  --gray-100: #E3EAEF;
+  --gray-200: #DCE3E8;
+  --gray-300: #B6BFC5;
+  --gray-500: #8E909C;
+  --gray-600: #6B6D7B;
+  --gray-700: #4A4C5C;
+  --gray-850: #282A3B;
+
+  /* Dark mode: blue-black surfaces with the same cool tint */
+  --night-50: #E8EEF2;
+  --night-200: #C5D0D7;
+  --night-300: #A3B0B9;
+  --night-600: #56646E;
+  --night-700: #33414B;
+  --night-750: #26323B;
+  --night-800: #1E2931;
+  --night-850: #172027;
+  --night-900: #10161B;
+  --night-blue: #143349;
+
+  --red-600: #B3261E;
+  --red-300: #F2B8B5;
+
   /* ---------- Color roles: light-dark(LIGHT value, DARK value) ---------- */
-  --bg-canvas: light-dark(#F8FAFD, #131314);
-  --bg-surface: light-dark(#FFFFFF, #1E1F20);
-  --bg-surface-subtle: light-dark(#F1F4F9, #282A2C);
-  --bg-skeleton: light-dark(#EEF2F6, #2F3133);
+  --bg-canvas: light-dark(var(--gray-25), var(--night-900));
+  --bg-surface: light-dark(var(--gray-0), var(--night-850));
+  --bg-surface-subtle: light-dark(var(--gray-50), var(--night-800));
+  --bg-skeleton: light-dark(var(--gray-100), var(--night-800));
 
-  --border-hairline: light-dark(#E1E3E1, #37393B);
-  --outline: light-dark(#747775, #8E918F);
-  --border-strong: light-dark(#C4C7C5, #5F6368);
+  --border-hairline: light-dark(var(--gray-200), var(--night-750));
+  --outline: light-dark(var(--gray-300), var(--night-600));
+  --border-strong: light-dark(var(--gray-300), var(--night-600));
 
-  --text-primary: light-dark(#1F1F1F, #E3E3E3);
-  --text-secondary: light-dark(#444746, #C4C7C5);
-  --text-muted: light-dark(#5F6368, #A8ABAF);
-  --text-disabled: light-dark(#8E918F, #6E7173);
+  --text-primary: light-dark(var(--gray-850), var(--night-50));
+  --text-secondary: light-dark(var(--gray-700), var(--night-200));
+  --text-muted: light-dark(var(--gray-600), var(--night-300));
+  --text-disabled: light-dark(var(--gray-500), var(--night-600));
 
-  --accent-primary: light-dark(#0B57D0, #A8C7FA);
-  --accent-primary-hover: light-dark(#0842A0, #D3E3FD);
-  --accent-tonal-bg: light-dark(#D3E3FD, #0842A0);
-  --accent-on-tonal: light-dark(#041E49, #D3E3FD);
-  --on-accent: light-dark(#FFFFFF, #062E6F);
+  --accent-primary: light-dark(var(--blue-600), var(--blue-300));
+  --accent-primary-hover: light-dark(var(--blue-700), var(--blue-200));
+  --accent-tonal-bg: light-dark(var(--blue-100), var(--night-blue));
+  --accent-on-tonal: light-dark(var(--blue-700), var(--blue-100));
+  --on-accent: light-dark(var(--gray-0), var(--blue-900));
 
-  --danger: light-dark(#C5221F, #F28B82);
-  --success: light-dark(#137333, #81C995);
-  --warning: light-dark(#B06000, #FDD663);
+  /* Errors and delete actions only */
+  --danger: light-dark(var(--red-600), var(--red-300));
+  /* "Yes" / success marks use the accent, not green */
+  --danger-bg: light-dark(#FBEDEC, #3B1A18);
+  --success: var(--accent-primary);
 
-  --scrim: rgba(0, 0, 0, 0.32);
+  --scrim: rgba(16, 22, 27, 0.45);
 
-  /* ---------- Status tokens (background + text) ---------- */
-  --status-draft-bg: light-dark(#F1F4F9, #282A2C);
-  --status-draft-text: light-dark(#444746, #C4C7C5);
-  --status-submitted-bg: light-dark(#E8F0FE, #1B3A6B);
-  --status-submitted-text: light-dark(#1967D2, #A8C7FA);
-  --status-review-bg: light-dark(#FEF7E0, #4A3A12);
-  --status-review-text: light-dark(#B06000, #FDD663);
-  --status-accepted-bg: light-dark(#E6F4EA, #153D24);
-  --status-accepted-text: light-dark(#137333, #81C995);
-  --status-rejected-bg: light-dark(#FCE8E6, #5C1F1B);
-  --status-rejected-text: light-dark(#C5221F, #F28B82);
-  --status-withdrawn-bg: light-dark(#F1F4F9, #282A2C);
-  --status-withdrawn-text: light-dark(#747775, #8E918F);
+  /* ---------- Status colors (from the palette) ----------
+     sent = neutral gray, under review = light blue,
+     accepted = solid blue, rejected = dark gray.
+     Every badge also has an icon and a label, so color is never the only sign. */
+  --status-draft-bg: light-dark(var(--gray-50), var(--night-800));
+  --status-draft-text: light-dark(var(--gray-700), var(--night-200));
+  --status-submitted-bg: light-dark(var(--gray-100), var(--night-800));
+  --status-submitted-text: light-dark(var(--gray-700), var(--night-200));
+  --status-submitted-bar: light-dark(var(--gray-300), var(--night-600));
+  --status-review-bg: light-dark(var(--blue-100), var(--night-blue));
+  --status-review-text: light-dark(var(--blue-700), var(--blue-200));
+  --status-review-bar: light-dark(var(--blue-300), var(--blue-500));
+  --status-accepted-bg: light-dark(var(--blue-600), var(--blue-300));
+  --status-accepted-text: light-dark(var(--gray-0), var(--blue-900));
+  --status-accepted-bar: light-dark(var(--blue-600), var(--blue-300));
+  --status-rejected-bg: light-dark(var(--gray-700), var(--night-300));
+  --status-rejected-text: light-dark(var(--gray-0), var(--night-900));
+  --status-rejected-bar: light-dark(var(--gray-700), var(--night-300));
+  --status-withdrawn-bg: light-dark(var(--gray-50), var(--night-800));
+  --status-withdrawn-text: light-dark(var(--gray-500), var(--night-300));
 
   /* ---------- Shape ---------- */
   --radius-xs: 8px;
-  --radius-input: 12px;
+  /* One shape for every control: inputs, selects, search boxes, buttons */
+  --radius-control: 12px;
+  --control-h: 44px;
+  --radius-input: var(--radius-control);
   --radius-card: 20px;
   --radius-xl: 28px;
   --radius-pill: 9999px;
@@ -62,10 +114,10 @@
   --space-16: 64px;
 
   /* ---------- Elevation ---------- */
-  --shadow-hover: 0 2px 8px rgba(31, 31, 31, 0.06);
-  --shadow-search: 0 1px 4px rgba(31, 31, 31, 0.08);
-  --shadow-sticky: 0 1px 3px rgba(31, 31, 31, 0.08);
-  --shadow-floating: 0 4px 16px rgba(31, 31, 31, 0.1);
+  --shadow-hover: 0 2px 8px rgba(16, 40, 60, 0.06);
+  --shadow-search: 0 1px 4px rgba(16, 40, 60, 0.08);
+  --shadow-sticky: 0 1px 3px rgba(16, 40, 60, 0.08);
+  --shadow-floating: 0 8px 24px rgba(16, 40, 60, 0.12), 0 2px 6px rgba(16, 40, 60, 0.06);
 
   /* ---------- Motion ---------- */
   --dur-fast: 100ms;

@@ -1,5 +1,6 @@
 from rest_framework import viewsets
 from rest_framework.decorators import action, api_view
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -69,8 +70,9 @@ class UniversityViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = University.objects.all()
     filterset_class = UniversityFilter
     search_fields = ["name", "city"]
-    ordering_fields = ["name", "tuition_per_year", "students_count", "founded_year"]
-    ordering = ["name"]
+    ordering_fields = ["rank", "name", "tuition_per_year", "students_count", "founded_year"]
+    # Most famous first, then A-Z
+    ordering = ["rank", "name"]
 
     def get_serializer_class(self):
         if self.action == "retrieve":
@@ -117,6 +119,11 @@ class ApplicationViewSet(viewsets.ModelViewSet):
         return Application.objects.filter(owner=self.request.user)
 
     def perform_create(self, serializer):
+        # One application per user: it is edited, not created again
+        if Application.objects.filter(owner=self.request.user).exists():
+            raise ValidationError(
+                {"detail": "You already have an application. Edit it instead."}
+            )
         serializer.save(owner=self.request.user)
 
     @action(detail=True, methods=["post"])

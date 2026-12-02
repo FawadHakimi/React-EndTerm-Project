@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.db import models
 
+from .rankings import UNRANKED
+
 
 class University(models.Model):
     TYPE_CHOICES = [
@@ -21,9 +23,11 @@ class University(models.Model):
     students_count = models.PositiveIntegerField()
     website = models.URLField(blank=True)
     description = models.TextField(blank=True)
+    # 1 = most famous. Universities that are not ranked have UNRANKED (sort last).
+    rank = models.PositiveSmallIntegerField(default=UNRANKED, db_index=True)
 
     class Meta:
-        ordering = ["name"]
+        ordering = ["rank", "name"]
         verbose_name_plural = "universities"
 
     def __str__(self):
@@ -62,24 +66,44 @@ class Application(models.Model):
         ("ielts", "IELTS"),
         ("toefl", "TOEFL"),
     ]
+    GPA_SCALE_CHOICES = [
+        ("4", "4.0"),
+        ("5", "5.0"),
+        ("100", "100"),
+    ]
 
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="applications",
     )
+    # Personal
     full_name = models.CharField(max_length=150)
     nationality = models.CharField(max_length=100)
     date_of_birth = models.DateField()
+    passport_number = models.CharField(max_length=20, default="")
+    phone_number = models.CharField(max_length=20, default="")
+    # Education
     education_level = models.CharField(max_length=20, choices=EDUCATION_CHOICES)
+    school_name = models.CharField(max_length=200, default="")
+    graduation_year = models.PositiveSmallIntegerField(null=True)
+    gpa = models.DecimalField(max_digits=5, decimal_places=2, null=True)
+    gpa_scale = models.CharField(max_length=3, choices=GPA_SCALE_CHOICES, default="4")
+    # Language test
     language_test = models.CharField(max_length=10, choices=TEST_CHOICES)
     language_score = models.DecimalField(max_digits=5, decimal_places=1)
+    # About the applicant
     motivation_text = models.TextField()
+    extracurricular_activities = models.TextField(blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ["-created_at"]
+        # One applicant = one application, sent to as many universities as needed
+        constraints = [
+            models.UniqueConstraint(fields=["owner"], name="one_application_per_user")
+        ]
 
     def __str__(self):
         return f"{self.full_name} (by {self.owner})"
