@@ -18,9 +18,11 @@ function parseId(value) {
 }
 
 /*
+  Every user has ONE application, sent to as many universities as they want.
+
   What is open lives in the URL, so the back button closes it:
-  /applications                    the list
-  /applications?mode=new           the create form
+  /applications                    the application (or "create it")
+  /applications?mode=new           the create form (only when there is none yet)
   /applications?edit=3             the edit form
   /applications?send=3             the send panel
   ...&university=22                (from "Apply" on a university page)
@@ -65,13 +67,8 @@ export default function Applications() {
   // ---------- Actions ----------
   async function handleCreate(values) {
     const created = await apps.createApplication(values);
-    if (preselectId) {
-      // Came from "Apply": go straight to sending it there
-      open({ send: created.id, university: preselectId });
-    } else {
-      setFlash("Application created. Press Send to choose universities.");
-      closeAll();
-    }
+    // Next step is choosing universities (with the one from "Apply", if any)
+    open({ send: created.id, ...keepPreselect });
   }
 
   async function handleUpdate(values) {
@@ -82,7 +79,7 @@ export default function Applications() {
 
   async function handleDelete(application) {
     await apps.deleteApplication(application.id);
-    setFlash(`Application for ${application.full_name} was deleted.`);
+    setFlash(`Your application (${application.full_name}) was deleted.`);
   }
 
   // ---------- What to show ----------
@@ -92,10 +89,11 @@ export default function Applications() {
     }
     if (!apps.hasLoaded) return <Loader text="Loading your applications..." />;
 
-    const noApplications = apps.applications.length === 0;
+    const application = apps.applications[0] ?? null;
+    const noApplications = !application;
 
     // Create form (also opens by itself when "Apply" was pressed with no application yet)
-    if (mode === "new" || (preselectId && noApplications && !sendId)) {
+    if (noApplications && (mode === "new" || (preselectId && !sendId))) {
       return (
         <>
           {preselectId && preselect.data && (
@@ -118,15 +116,17 @@ export default function Applications() {
       );
     }
 
-    if (sendId) {
-      if (!sending) return <NotFoundState onBack={closeAll} />;
+    // "Apply" on a university page when the application exists: send it there
+    const sendTarget = sending ?? (preselectId && !sendId && !editId ? application : null);
+    if (sendId || sendTarget) {
+      if (!sendTarget) return <NotFoundState onBack={closeAll} />;
       return (
         <SendPanel
-          key={sending.id}
-          application={sending}
-          sentIds={sentIdsByApplication[sending.id] ?? new Set()}
+          key={sendTarget.id}
+          application={sendTarget}
+          sentIds={sentIdsByApplication[sendTarget.id] ?? new Set()}
           initialUniversityId={preselectId}
-          onSend={(items) => apps.sendApplication(sending.id, items)}
+          onSend={(items) => apps.sendApplication(sendTarget.id, items)}
           onClose={closeAll}
         />
       );
@@ -136,27 +136,21 @@ export default function Applications() {
       return (
         <EmptyState
           icon="description"
-          title="No applications yet"
+          title="You don't have an application yet"
           action={
             <Button variant="primary" icon="add" onClick={() => open({ mode: "new" })}>
-              Create application
+              Create my application
             </Button>
           }
         >
-          Write your application once, then send it to as many universities as you like.
+          Fill it in once: personal details, education, language test and motivation. Then
+          send it to as many universities as you like.
         </EmptyState>
       );
     }
 
     return (
       <>
-        {preselectId && preselect.data && (
-          <div className="banner banner-info">
-            <Icon name="info" />
-            <span>Press Send on an application to send it to {preselect.data.name}.</span>
-          </div>
-        )}
-
         {apps.hasPending && (
           <div className="status-note">
             <span className="muted">
@@ -174,18 +168,13 @@ export default function Applications() {
           </p>
         )}
 
-        <div className="app-list">
-          {apps.applications.map((application) => (
-            <ApplicationCard
-              key={application.id}
-              application={application}
-              submissions={apps.submissionsByApplication[application.id]}
-              onEdit={(a) => open({ edit: a.id })}
-              onSend={(a) => open({ send: a.id, ...keepPreselect })}
-              onDelete={handleDelete}
-            />
-          ))}
-        </div>
+        <ApplicationCard
+          application={application}
+          submissions={apps.submissionsByApplication[application.id]}
+          onEdit={(a) => open({ edit: a.id })}
+          onSend={(a) => open({ send: a.id })}
+          onDelete={handleDelete}
+        />
       </>
     );
   }
@@ -196,19 +185,13 @@ export default function Applications() {
     <section className="apps-page">
       <header className="apps-head">
         <div>
-          <h1>My applications</h1>
-          {apps.hasLoaded && (
-            <p className="muted">
-              {apps.applications.length} {apps.applications.length === 1 ? "application" : "applications"} ·{" "}
-              {apps.submissions.length} sent
-            </p>
-          )}
+          <h1>My application</h1>
+          <p className="muted">
+            {apps.hasLoaded && apps.applications.length > 0
+              ? `Sent to ${apps.submissions.length} ${apps.submissions.length === 1 ? "university" : "universities"}`
+              : "One application, sent to as many universities as you like."}
+          </p>
         </div>
-        {listOpen && apps.hasLoaded && apps.applications.length > 0 && (
-          <Button variant="primary" icon="add" onClick={() => open({ mode: "new", ...keepPreselect })}>
-            New application
-          </Button>
-        )}
       </header>
 
       {flash && listOpen && (
@@ -231,7 +214,7 @@ function NotFoundState({ onBack }) {
     <EmptyState
       icon="search_off"
       title="Application not found"
-      action={<Button onClick={onBack}>Back to my applications</Button>}
+      action={<Button onClick={onBack}>Back to my application</Button>}
     >
       It may have been deleted, or the link is wrong.
     </EmptyState>

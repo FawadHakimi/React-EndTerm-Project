@@ -6,8 +6,9 @@ export default function Footer() {
       <div className="container footer-inner">
         <p>© 2026 Kazakhstan Applications Hub · KBTU React project</p>
         <nav className="footer-links" aria-label="Footer">
-          <Link to="/about">About</Link>
           <Link to="/universities">Universities</Link>
+          <Link to="/applications">My application</Link>
+          <Link to="/about">About</Link>
         </nav>
       </div>
     </footer>

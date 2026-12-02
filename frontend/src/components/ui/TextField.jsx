@@ -1,8 +1,18 @@
-import { useId, useState } from "react";
+import { Children, isValidElement, useId, useState } from "react";
+import DatePicker from "./DatePicker";
 import Icon from "./Icon";
+import Select from "./Select";
+
+// <option value="x">Label</option> children -> [{ value, label }] for <Select>
+function optionsFrom(children) {
+  return Children.toArray(children)
+    .filter(isValidElement)
+    .map((child) => ({ value: child.props.value ?? "", label: child.props.children }));
+}
 
 // The app's reusable Input: a label, the control, a helper text and an error.
 // as: "input" (default), "select" (pass <option>s as children) or "textarea".
+// "select" and type="date" use the app's own rounded Select and DatePicker.
 export default function TextField({
   as: Control = "input",
   label,
@@ -36,19 +46,34 @@ export default function TextField({
       </label>
 
       <div className={isPassword ? "field-control has-toggle" : "field-control"}>
-        <Control
-          id={id}
-          type={
-            Control === "input" ? (isPassword && showPassword ? "text" : type) : undefined
-          }
-          className="field-input"
-          aria-required={required || undefined}
-          aria-invalid={error ? "true" : undefined}
-          aria-describedby={describedBy}
-          {...inputProps}
-        >
-          {Control === "select" ? children : undefined}
-        </Control>
+        {Control === "select" ? (
+          <Select
+            id={id}
+            options={optionsFrom(children)}
+            aria-required={required || undefined}
+            aria-invalid={error ? "true" : undefined}
+            aria-describedby={describedBy}
+            {...inputProps}
+          />
+        ) : Control === "input" && type === "date" ? (
+          <DatePicker
+            id={id}
+            aria-required={required || undefined}
+            aria-invalid={error ? "true" : undefined}
+            aria-describedby={describedBy}
+            {...inputProps}
+          />
+        ) : (
+          <Control
+            id={id}
+            type={Control === "input" ? (isPassword && showPassword ? "text" : type) : undefined}
+            className="field-input"
+            aria-required={required || undefined}
+            aria-invalid={error ? "true" : undefined}
+            aria-describedby={describedBy}
+            {...inputProps}
+          />
+        )}
         {isPassword && (
           <button
             type="button"

@@ -7,6 +7,7 @@ import { DEGREE_LABELS, labelFor } from "../../utils/format";
 import Button from "../ui/Button";
 import Card from "../ui/Card";
 import Icon from "../ui/Icon";
+import Select from "../ui/Select";
 
 const MAX_PER_SEND = 50; // same limit as the API
 
@@ -28,20 +29,20 @@ function SelectedRow({ item, onProgramChange, onRemove, disabled }) {
       <label className="visually-hidden" htmlFor={selectId}>
         Program at {item.university.name}
       </label>
-      <select
+      <Select
         id={selectId}
-        className="field-input send-row-program"
+        className="send-row-program"
         value={item.program}
         disabled={disabled || loading}
-        onChange={(event) => onProgramChange(item.university.id, event.target.value)}
-      >
-        <option value="">{loading ? "Loading programs..." : "Any program (optional)"}</option>
-        {programs.map((program) => (
-          <option key={program.id} value={program.id}>
-            {program.name} · {labelFor(DEGREE_LABELS, program.degree_level)}
-          </option>
-        ))}
-      </select>
+        onChange={(event) => onProgramChange(item.university.id, String(event.target.value))}
+        options={[
+          { value: "", label: loading ? "Loading programs..." : "Any program (optional)" },
+          ...programs.map((program) => ({
+            value: String(program.id),
+            label: `${program.name} · ${labelFor(DEGREE_LABELS, program.degree_level)}`,
+          })),
+        ]}
+      />
       <button
         type="button"
         className="icon-btn"

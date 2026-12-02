@@ -1,50 +1,91 @@
 :root {
   color-scheme: light dark;
 
+  /* ---------- Palette ----------
+     The whole app uses only these colors: one blue and a scale of cool grays,
+     plus one red that is used only for errors and delete actions.
+     Every color role below is taken from this palette. */
+  --blue-50: #EEF3FC;
+  --blue-100: #D9E5FB;
+  --blue-200: #B7CDF5;
+  --blue-300: #8AAEEE;
+  --blue-500: #2F6FDE;
+  --blue-600: #0B57D0;
+  --blue-700: #0842A0;
+  --blue-900: #041E49;
+
+  --gray-0: #FFFFFF;
+  --gray-25: #F8FAFD;
+  --gray-50: #F1F4F9;
+  --gray-100: #E7EBF1;
+  --gray-200: #DCE1E8;
+  --gray-300: #C4CAD3;
+  --gray-500: #757B85;
+  --gray-600: #5E646E;
+  --gray-700: #434851;
+  --gray-800: #2B2F36;
+  --gray-850: #1F2329;
+  --gray-900: #16191E;
+
+  --red-600: #B3261E;
+  --red-300: #F2B8B5;
+
   /* ---------- Color roles: light-dark(LIGHT value, DARK value) ---------- */
-  --bg-canvas: light-dark(#F8FAFD, #131314);
-  --bg-surface: light-dark(#FFFFFF, #1E1F20);
-  --bg-surface-subtle: light-dark(#F1F4F9, #282A2C);
-  --bg-skeleton: light-dark(#EEF2F6, #2F3133);
+  --bg-canvas: light-dark(var(--gray-25), var(--gray-900));
+  --bg-surface: light-dark(var(--gray-0), var(--gray-850));
+  --bg-surface-subtle: light-dark(var(--gray-50), var(--gray-800));
+  --bg-skeleton: light-dark(var(--gray-100), var(--gray-800));
 
-  --border-hairline: light-dark(#E1E3E1, #37393B);
-  --outline: light-dark(#747775, #8E918F);
-  --border-strong: light-dark(#C4C7C5, #5F6368);
+  --border-hairline: light-dark(var(--gray-200), var(--gray-800));
+  --outline: light-dark(var(--gray-300), var(--gray-600));
+  --border-strong: light-dark(var(--gray-300), var(--gray-600));
 
-  --text-primary: light-dark(#1F1F1F, #E3E3E3);
-  --text-secondary: light-dark(#444746, #C4C7C5);
-  --text-muted: light-dark(#5F6368, #A8ABAF);
-  --text-disabled: light-dark(#8E918F, #6E7173);
+  --text-primary: light-dark(var(--gray-850), var(--gray-50));
+  --text-secondary: light-dark(var(--gray-700), var(--gray-200));
+  --text-muted: light-dark(var(--gray-600), var(--gray-300));
+  --text-disabled: light-dark(var(--gray-500), var(--gray-600));
 
-  --accent-primary: light-dark(#0B57D0, #A8C7FA);
-  --accent-primary-hover: light-dark(#0842A0, #D3E3FD);
-  --accent-tonal-bg: light-dark(#D3E3FD, #0842A0);
-  --accent-on-tonal: light-dark(#041E49, #D3E3FD);
-  --on-accent: light-dark(#FFFFFF, #062E6F);
+  --accent-primary: light-dark(var(--blue-600), var(--blue-300));
+  --accent-primary-hover: light-dark(var(--blue-700), var(--blue-200));
+  --accent-tonal-bg: light-dark(var(--blue-50), #17305C);
+  --accent-on-tonal: light-dark(var(--blue-900), var(--blue-100));
+  --on-accent: light-dark(var(--gray-0), var(--blue-900));
 
-  --danger: light-dark(#C5221F, #F28B82);
-  --success: light-dark(#137333, #81C995);
-  --warning: light-dark(#B06000, #FDD663);
+  /* Errors and delete actions only */
+  --danger: light-dark(var(--red-600), var(--red-300));
+  /* "Yes" / success marks use the accent, not green */
+  --danger-bg: light-dark(#FBEDEC, #3B1A18);
+  --success: var(--accent-primary);
 
-  --scrim: rgba(0, 0, 0, 0.32);
+  --scrim: rgba(22, 25, 30, 0.4);
 
-  /* ---------- Status tokens (background + text) ---------- */
-  --status-draft-bg: light-dark(#F1F4F9, #282A2C);
-  --status-draft-text: light-dark(#444746, #C4C7C5);
-  --status-submitted-bg: light-dark(#E8F0FE, #1B3A6B);
-  --status-submitted-text: light-dark(#1967D2, #A8C7FA);
-  --status-review-bg: light-dark(#FEF7E0, #4A3A12);
-  --status-review-text: light-dark(#B06000, #FDD663);
-  --status-accepted-bg: light-dark(#E6F4EA, #153D24);
-  --status-accepted-text: light-dark(#137333, #81C995);
-  --status-rejected-bg: light-dark(#FCE8E6, #5C1F1B);
-  --status-rejected-text: light-dark(#C5221F, #F28B82);
-  --status-withdrawn-bg: light-dark(#F1F4F9, #282A2C);
-  --status-withdrawn-text: light-dark(#747775, #8E918F);
+  /* ---------- Status colors (from the palette) ----------
+     sent = neutral gray, under review = light blue,
+     accepted = solid blue, rejected = dark gray.
+     Every badge also has an icon and a label, so color is never the only sign. */
+  --status-draft-bg: light-dark(var(--gray-50), var(--gray-800));
+  --status-draft-text: light-dark(var(--gray-700), var(--gray-200));
+  --status-submitted-bg: light-dark(var(--gray-100), var(--gray-800));
+  --status-submitted-text: light-dark(var(--gray-700), var(--gray-200));
+  --status-submitted-bar: light-dark(var(--gray-300), var(--gray-600));
+  --status-review-bg: light-dark(var(--blue-50), #17305C);
+  --status-review-text: light-dark(var(--blue-700), var(--blue-200));
+  --status-review-bar: light-dark(var(--blue-300), var(--blue-500));
+  --status-accepted-bg: light-dark(var(--blue-600), var(--blue-300));
+  --status-accepted-text: light-dark(var(--gray-0), var(--blue-900));
+  --status-accepted-bar: light-dark(var(--blue-600), var(--blue-300));
+  --status-rejected-bg: light-dark(var(--gray-700), var(--gray-300));
+  --status-rejected-text: light-dark(var(--gray-0), var(--gray-900));
+  --status-rejected-bar: light-dark(var(--gray-700), var(--gray-300));
+  --status-withdrawn-bg: light-dark(var(--gray-50), var(--gray-800));
+  --status-withdrawn-text: light-dark(var(--gray-500), var(--gray-300));
 
   /* ---------- Shape ---------- */
   --radius-xs: 8px;
-  --radius-input: 12px;
+  /* One shape for every control: inputs, selects, search boxes, buttons */
+  --radius-control: 12px;
+  --control-h: 44px;
+  --radius-input: var(--radius-control);
   --radius-card: 20px;
   --radius-xl: 28px;
   --radius-pill: 9999px;
@@ -65,7 +106,7 @@
   --shadow-hover: 0 2px 8px rgba(31, 31, 31, 0.06);
   --shadow-search: 0 1px 4px rgba(31, 31, 31, 0.08);
   --shadow-sticky: 0 1px 3px rgba(31, 31, 31, 0.08);
-  --shadow-floating: 0 4px 16px rgba(31, 31, 31, 0.1);
+  --shadow-floating: 0 8px 24px rgba(22, 25, 30, 0.12), 0 2px 6px rgba(22, 25, 30, 0.06);
 
   /* ---------- Motion ---------- */
   --dur-fast: 100ms;

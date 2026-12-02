@@ -4,7 +4,12 @@ import { getUniversities, toQueryString } from "../services/universityService";
 import useDebounce from "./useDebounce";
 import useFetch from "./useFetch";
 
-export const PAGE_SIZE = 12;
+export const DEFAULT_ORDERING = "rank";
+
+// How many universities one page shows. Chosen in the UI, kept in the URL
+// (?page_size=24). Only these values are allowed; anything else falls back to 12.
+export const PAGE_SIZE_OPTIONS = [12, 24, 48];
+export const DEFAULT_PAGE_SIZE = 12;
 
 // Every filter the API understands (same names in the URL and in the API)
 export const FILTER_KEYS = [
@@ -23,6 +28,11 @@ function readPage(searchParams) {
   return Number.isInteger(page) && page > 0 ? page : 1;
 }
 
+function readPageSize(searchParams) {
+  const size = Number(searchParams.get("page_size"));
+  return PAGE_SIZE_OPTIONS.includes(size) ? size : DEFAULT_PAGE_SIZE;
+}
+
 /*
   The URL is the single source of truth: /universities?search=kaz&city=Almaty&page=2
   - refresh and the back button keep the same list
@@ -35,8 +45,10 @@ export default function useUniversities() {
 
   // ---------- Read everything from the URL ----------
   const urlSearch = searchParams.get("search") ?? "";
-  const ordering = searchParams.get("ordering") ?? "name";
+  // Default: most famous universities first (the API's own default order)
+  const ordering = searchParams.get("ordering") ?? DEFAULT_ORDERING;
   const page = readPage(searchParams);
+  const pageSize = readPageSize(searchParams);
 
   const filters = useMemo(() => {
     const result = {};
@@ -77,10 +89,15 @@ export default function useUniversities() {
 
   const setFilter = useCallback((key, value) => updateParams({ [key]: value }), [updateParams]);
   const setOrdering = useCallback(
-    (value) => updateParams({ ordering: value === "name" ? "" : value }),
+    (value) => updateParams({ ordering: value === DEFAULT_ORDERING ? "" : value }),
     [updateParams]
   );
   const setPage = useCallback((value) => updateParams({ page: value }), [updateParams]);
+  // A new page size goes back to page 1 (the old page number may not exist)
+  const setPageSize = useCallback(
+    (value) => updateParams({ page_size: Number(value) === DEFAULT_PAGE_SIZE ? "" : value }),
+    [updateParams]
+  );
 
   // ---------- Search box (debounced) ----------
   const [searchText, setSearchText] = useState(urlSearch);
@@ -123,9 +140,9 @@ export default function useUniversities() {
       search: urlSearch,
       ordering,
       page,
-      page_size: PAGE_SIZE,
+      page_size: pageSize,
     }),
-    [filters, urlSearch, ordering, page]
+    [filters, urlSearch, ordering, page, pageSize]
   );
 
   // The key only changes when a value really changes -> no duplicate requests
@@ -145,12 +162,13 @@ export default function useUniversities() {
     filters,
     ordering,
     page,
+    pageSize,
     activeFilterCount,
     hasQuery: activeFilterCount > 0 || urlSearch !== "",
     // results
     universities: data?.results ?? [],
     count,
-    totalPages: Math.max(1, Math.ceil(count / PAGE_SIZE)),
+    totalPages: Math.max(1, Math.ceil(count / pageSize)),
     loading,
     error,
     hasLoaded: data !== null,
@@ -160,6 +178,7 @@ export default function useUniversities() {
     setFilter,
     setOrdering,
     setPage,
+    setPageSize,
     clearAll,
   };
 }

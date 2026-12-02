@@ -105,25 +105,31 @@ export default function Dashboard() {
       <header className="dash-head">
         <div>
           <h1>Dashboard</h1>
-          <p className="muted">Hi {name}, here is how your applications are doing.</p>
+          <p className="muted">Hi {name}, here is how your application is doing.</p>
         </div>
         <Button variant="primary" icon="description" to="/applications">
-          My applications
+          My application
         </Button>
       </header>
 
       <div className="stat-grid">
         <StatTile
-          icon="description"
-          label="Applications"
-          value={stats.totalApplications}
-          note={stats.totalApplications === 0 ? "Create one to get started" : "Ready to send"}
+          icon="send"
+          label="Universities applied to"
+          value={stats.totalSubmissions}
+          note={
+            stats.totalApplications === 0 ? (
+              <Link to="/applications">Create your application</Link>
+            ) : (
+              "With your one application"
+            )
+          }
         />
         <StatTile
-          icon="send"
-          label="Submissions"
-          value={stats.totalSubmissions}
-          note={`${stats.pending} waiting for a decision`}
+          icon="hourglass_top"
+          label="Waiting for a decision"
+          value={stats.pending}
+          note="Sent or under review"
         />
         <StatTile
           icon="check_circle"

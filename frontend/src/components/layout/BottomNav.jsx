@@ -3,9 +3,10 @@ import Icon from "../ui/Icon";
 
 const items = [
   { to: "/universities", label: "Universities", icon: "school" },
-  { to: "/applications", label: "Applications", icon: "description" },
+  { to: "/applications", label: "Application", icon: "description" },
   { to: "/favorites", label: "Favorites", icon: "favorite" },
   { to: "/dashboard", label: "Dashboard", icon: "dashboard" },
+  { to: "/about", label: "About", icon: "info" },
 ];
 
 export default function BottomNav() {

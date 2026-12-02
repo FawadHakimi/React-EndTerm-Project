@@ -7,8 +7,9 @@ import UserMenu from "./UserMenu";
 
 const links = [
   { to: "/universities", label: "Universities" },
-  { to: "/applications", label: "Applications" },
+  { to: "/applications", label: "My application" },
   { to: "/dashboard", label: "Dashboard" },
+  { to: "/about", label: "About" },
 ];
 
 export default function Navbar({ isOnline = true }) {

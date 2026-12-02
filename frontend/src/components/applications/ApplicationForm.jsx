@@ -1,7 +1,9 @@
 import { useState } from "react";
 import useValidatedForm from "../../hooks/useValidatedForm";
 import {
+  ACTIVITIES_MAX,
   applicationValidators,
+  GPA_SCALES,
   MOTIVATION_MIN,
   SCORE_RANGES,
 } from "../../utils/applicationValidators";
@@ -15,10 +17,17 @@ const EMPTY = {
   full_name: "",
   nationality: "",
   date_of_birth: "",
+  passport_number: "",
+  phone_number: "",
   education_level: "",
+  school_name: "",
+  graduation_year: "",
+  gpa: "",
+  gpa_scale: "4",
   language_test: "ielts",
   language_score: "",
   motivation_text: "",
+  extracurricular_activities: "",
 };
 
 const FIELDS = Object.keys(EMPTY);
@@ -28,7 +37,11 @@ const SERVER_FIELDS = Object.fromEntries(FIELDS.map((name) => [name, name]));
 function toFormValues(application) {
   if (!application) return EMPTY;
   const values = {};
-  for (const name of FIELDS) values[name] = application[name] == null ? "" : String(application[name]);
+  for (const name of FIELDS) {
+    values[name] = application[name] == null ? EMPTY[name] : String(application[name]);
+  }
+  // "3.60" from the API is shown as "3.6"
+  if (values.gpa) values.gpa = String(Number(values.gpa));
   return values;
 }
 
@@ -37,6 +50,11 @@ function maxBirthDate() {
   const date = new Date();
   date.setFullYear(date.getFullYear() - 14);
   return date.toISOString().slice(0, 10);
+}
+
+// Students who finish school next year can apply already
+function maxGraduationYear() {
+  return new Date().getFullYear() + 1;
 }
 
 /*
@@ -52,6 +70,8 @@ export default function ApplicationForm({ application, onSubmit, onCancel }) {
 
   const range = SCORE_RANGES[form.values.language_test] ?? SCORE_RANGES.ielts;
   const motivationLength = form.values.motivation_text.trim().length;
+  const activitiesLength = form.values.extracurricular_activities.trim().length;
+  const gpaScale = GPA_SCALES[form.values.gpa_scale] ?? GPA_SCALES[4];
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -67,11 +87,17 @@ export default function ApplicationForm({ application, onSubmit, onCancel }) {
 
     setSubmitting(true);
     try {
+      const values = form.values;
       await onSubmit({
-        ...form.values,
-        full_name: form.values.full_name.trim(),
-        nationality: form.values.nationality.trim(),
-        motivation_text: form.values.motivation_text.trim(),
+        ...values,
+        full_name: values.full_name.trim(),
+        nationality: values.nationality.trim(),
+        passport_number: values.passport_number.replace(/\s/g, "").toUpperCase(),
+        phone_number: values.phone_number.trim(),
+        school_name: values.school_name.trim(),
+        graduation_year: Number(values.graduation_year),
+        motivation_text: values.motivation_text.trim(),
+        extracurricular_activities: values.extracurricular_activities.trim(),
       });
     } catch (error) {
       const fieldErrors = getServerFieldErrors(error, SERVER_FIELDS);
@@ -97,9 +123,10 @@ export default function ApplicationForm({ application, onSubmit, onCancel }) {
 
   return (
     <Card as="section" className="app-form-card" aria-labelledby="app-form-title">
-      <h2 id="app-form-title">{isEdit ? "Edit application" : "New application"}</h2>
+      <h2 id="app-form-title">{isEdit ? "Edit your application" : "Create your application"}</h2>
       <p className="muted">
-        Fill this in once. You can send the same application to many universities.
+        You only need one application. Fill it in once, then send it to as many universities as
+        you like.
       </p>
 
       <form className="app-form" onSubmit={handleSubmit} noValidate>
@@ -111,7 +138,9 @@ export default function ApplicationForm({ application, onSubmit, onCancel }) {
         )}
 
         <fieldset className="app-form-group">
-          <legend>Personal details</legend>
+          <legend>
+            <span className="app-form-step">1</span> Personal details
+          </legend>
           <div className="app-form-grid">
             <TextField label="Full name" autoComplete="name" required {...fieldProps("full_name")} />
             <TextField
@@ -124,22 +153,89 @@ export default function ApplicationForm({ application, onSubmit, onCancel }) {
             <TextField
               label="Date of birth"
               type="date"
-              autoComplete="bday"
               max={maxBirthDate()}
               required
               {...fieldProps("date_of_birth")}
             />
-            <TextField as="select" label="Education level" required {...fieldProps("education_level")}>
-              <option value="">Choose...</option>
-              <option value="high_school">High school</option>
-              <option value="bachelor">Bachelor</option>
-              <option value="other">Other</option>
-            </TextField>
+            <TextField
+              label="Passport number"
+              autoComplete="off"
+              autoCapitalize="characters"
+              placeholder="e.g. N12345678"
+              required
+              {...fieldProps("passport_number")}
+            />
+            <TextField
+              label="Phone number"
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              placeholder="+7 701 123 4567"
+              required
+              {...fieldProps("phone_number")}
+            />
           </div>
         </fieldset>
 
         <fieldset className="app-form-group">
-          <legend>Language test</legend>
+          <legend>
+            <span className="app-form-step">2</span> Education
+          </legend>
+          <div className="app-form-grid">
+            <TextField
+              as="select"
+              label="Education level"
+              placeholder="Choose..."
+              required
+              {...fieldProps("education_level")}
+            >
+              <option value="high_school">High school</option>
+              <option value="bachelor">Bachelor</option>
+              <option value="other">Other</option>
+            </TextField>
+            <TextField
+              label="School or university name"
+              autoComplete="organization"
+              required
+              {...fieldProps("school_name")}
+            />
+            <TextField
+              label="Graduation year"
+              type="number"
+              inputMode="numeric"
+              min="1950"
+              max={maxGraduationYear()}
+              placeholder="e.g. 2025"
+              required
+              {...fieldProps("graduation_year")}
+            />
+            <div className="app-form-pair">
+              <TextField
+                label="GPA"
+                type="number"
+                inputMode="decimal"
+                min="0"
+                max={form.values.gpa_scale}
+                step={gpaScale.step}
+                helper={gpaScale.hint}
+                required
+                {...fieldProps("gpa")}
+              />
+              <TextField as="select" label="Scale" required {...fieldProps("gpa_scale")}>
+                {Object.entries(GPA_SCALES).map(([value, scale]) => (
+                  <option key={value} value={value}>
+                    {scale.label}
+                  </option>
+                ))}
+              </TextField>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset className="app-form-group">
+          <legend>
+            <span className="app-form-step">3</span> Language test
+          </legend>
           <div className="app-form-grid">
             <TextField as="select" label="Test" required {...fieldProps("language_test")}>
               <option value="ielts">IELTS</option>
@@ -160,15 +256,27 @@ export default function ApplicationForm({ application, onSubmit, onCancel }) {
         </fieldset>
 
         <fieldset className="app-form-group">
-          <legend>Motivation</legend>
-          <TextField
-            as="textarea"
-            label="Why do you want to study in Kazakhstan?"
-            rows={6}
-            required
-            helper={`${motivationLength} characters (at least ${MOTIVATION_MIN})`}
-            {...fieldProps("motivation_text")}
-          />
+          <legend>
+            <span className="app-form-step">4</span> About you
+          </legend>
+          <div className="app-form-stack">
+            <TextField
+              as="textarea"
+              label="Why do you want to study in Kazakhstan?"
+              rows={6}
+              required
+              helper={`${motivationLength} characters (at least ${MOTIVATION_MIN})`}
+              {...fieldProps("motivation_text")}
+            />
+            <TextField
+              as="textarea"
+              label="Extracurricular activities (optional)"
+              rows={4}
+              placeholder="Clubs, sports, volunteering, olympiads, projects..."
+              helper={`${activitiesLength} / ${ACTIVITIES_MAX} characters`}
+              {...fieldProps("extracurricular_activities")}
+            />
+          </div>
         </fieldset>
 
         <div className="form-actions">

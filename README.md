@@ -41,7 +41,7 @@ KBTU · JS Framework (React) · End-term project · Author: Fawad
 ## Features
 
 **Universities**
-- List of 130 universities with search (name, city), 8 filters (city, type, language, degree level, min/max tuition, dormitory, scholarships), sorting (name, tuition, students, founding year) and pagination, all done by the API.
+- List of 130 universities with search (name, city), 8 filters (city, type, language, degree level, min/max tuition, dormitory, scholarships), sorting (most popular, name, tuition, students, founding year) and pagination with a page size of 12, 24 or 48, all done by the API.
 - Every value is kept in the URL (`/universities?city=Almaty&type=private&page=2`): refresh, the back button and shared links keep the same list.
 - The search waits 400 ms after typing stops (debounce). Old requests are cancelled with `AbortController`, and a request is only sent when a value really changes.
 - Details page with 8 key facts, description, website link (when there is one) and the list of programs. Invalid or unknown ids show "University not found".
@@ -56,14 +56,15 @@ KBTU · JS Framework (React) · End-term project · Author: Fawad
 - Heart button on every card and on the details page. The screen updates instantly (optimistic) and rolls back with a message if saving fails.
 - Guests' favorites are saved on the device and **merged into the account on login or signup**.
 
-**Applications (full CRUD + Send)**
-- Create, edit and delete applications, with validation that matches the backend and server errors shown under each field.
+**My application (full CRUD + Send)**
+- **One application per user**, sent to as many universities as needed. Create, edit and delete it, with validation that matches the backend and server errors shown under each field.
+- The form collects personal details (name, nationality, birth date, passport, phone), education (level, school, graduation year, GPA and its scale), a language test score, motivation and optional extracurricular activities.
 - **Send** one application to many universities: search, add from favorites, optional program per university. Universities it was already sent to are blocked, and a summary appears ("Sent to 3 universities", skipped ones).
 - "Apply" on a university page pre-selects that university.
 - Statuses refresh by themselves every 15 s while any are still pending.
 
 **Dashboard and Profile**
-- 4 calculated statistics: applications, submissions, acceptance rate (accepted / decided), favorites.
+- 4 calculated statistics: universities applied to, waiting for a decision, acceptance rate (accepted / decided), favorites.
 - 2 interactive breakdowns, by status and by city. Clicking a row opens the API-filtered list of those submissions, and the selection is kept in the URL.
 - The Profile page shows account information and recent activity.
 
@@ -201,6 +202,7 @@ User ──< Application ──< Submission >── University ──< Program
 | `students_count` | integer | |
 | `website` | URL | optional; empty in the seed data |
 | `description` | text | |
+| `rank` | integer | 1 = best-known (20 ranked, see `api/rankings.py`); the API returns `null` for the rest. Default order: rank, then name |
 
 ### Program (3-6 per university, 576 in total)
 | Field | Type |
@@ -215,14 +217,21 @@ User ──< Application ──< Submission >── University ──< Program
 ### Application (private to its owner, full CRUD)
 | Field | Type | Validation |
 |---|---|---|
-| `owner` | FK → User | set from the token, never from the request |
+| `owner` | FK → User | set from the token, never from the request; **unique: one application per user** |
 | `full_name` | string | 2-150 characters |
 | `nationality` | string | required |
 | `date_of_birth` | date | in the past, age 14-80 |
+| `passport_number` | string | 6-12 letters or digits (spaces removed, upper case) |
+| `phone_number` | string | 7-15 digits; `+`, spaces, `()` and `-` allowed |
 | `education_level` | `high_school` / `bachelor` / `other` | |
+| `school_name` | string | 2-200 characters |
+| `graduation_year` | integer | 1950 to next year |
+| `gpa` | decimal (2 places) | 0 to the chosen scale |
+| `gpa_scale` | `4` / `5` / `100` | |
 | `language_test` | `ielts` / `toefl` | |
 | `language_score` | decimal (1 place) | IELTS 0-9, TOEFL 0-120 |
 | `motivation_text` | text | at least 30 characters |
+| `extracurricular_activities` | text | optional, up to 2000 characters |
 | `created_at`, `updated_at` | datetime | automatic |
 
 ### Submission (one application sent to one university)
@@ -275,7 +284,7 @@ Query parameters for `/universities/`:
 | `min_tuition`, `max_tuition` | `min_tuition=2000` | tuition range (USD) |
 | `has_dormitory` | `has_dormitory=true` | |
 | `has_scholarship` | `has_scholarship=true` | |
-| `ordering` | `ordering=-tuition_per_year` | `name`, `tuition_per_year`, `students_count`, `founded_year`; `-` = descending |
+| `ordering` | `ordering=-tuition_per_year` | `rank` (default: most famous first), `name`, `tuition_per_year`, `students_count`, `founded_year`; `-` = descending |
 | `page`, `page_size` | `page=2&page_size=12` | pagination |
 
 Example: `GET /api/universities/?city=Almaty&has_scholarship=true&ordering=tuition_per_year&page=1`
@@ -283,8 +292,8 @@ Example: `GET /api/universities/?city=Almaty&has_scholarship=true&ordering=tuiti
 ### Applications (private)
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/applications/` | The user's applications (each has `submissions_count`) |
-| POST | `/applications/` | Create |
+| GET | `/applications/` | The user's application (a list with 0 or 1 item, with `submissions_count`) |
+| POST | `/applications/` | Create (400 if the user already has one) |
 | GET | `/applications/{id}/` | One application |
 | PUT / PATCH | `/applications/{id}/` | Update |
 | DELETE | `/applications/{id}/` | Delete (its submissions are deleted too) |

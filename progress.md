@@ -93,16 +93,33 @@
 - [x] 16.6 Check: visited universities open offline
 - [x] 16.7 Commit
 
-### 17. Deploy and finish
-- [ ] 17.1 Deploy frontend to Vercel with `VITE_API_URL`
-- [ ] 17.2 Add the Vercel URL to backend `CORS_ALLOWED_ORIGINS` on Render
-- [ ] 17.3 Test the full workflow on the live site (signup → browse → favorite → application → send → dashboard)
-- [ ] 17.4 Test PWA on the live site: install, offline, reconnect
-- [x] 17.5 Write `README.md`: description, setup, environment variables, data models, API list, features
-- [ ] 17.6 Fix bugs found during testing
-- [ ] 17.7 Wake up the backend before the defense, final commit and submit before 1:00 PM
+### 17. Fixes from the first review
+- [x] 17.1 One color palette: blue accent + neutral grays; status colors (pending, review, accepted, rejected) taken from the palette, no extra reds/greens/yellows
+- [x] 17.2 Same shape everywhere: one radius and height for inputs, selects, search and buttons
+- [x] 17.3 Stop the page shaking sideways when switching pages (scrollbar space)
+- [x] 17.4 Rounded `Select` dropdown component, used for every list (filters, sort, forms)
+- [x] 17.5 Rounded `DatePicker` component for the birth date
+- [x] 17.6 Universities page: filter sidebar scrolls on its own (sticky), header and cards aligned
+- [x] 17.7 University card: same layout for every card (facts and badges in fixed places)
+- [x] 17.8 Backend: `rank` field for famous universities, default order = most famous first, then A–Z
+- [x] 17.9 Backend: one application per user (keep the newest one for old accounts)
+- [x] 17.10 Backend: more application fields (passport number, school name, graduation year, GPA, extracurricular activities)
+- [x] 17.11 Frontend: "My application" page (create once, then edit / send), form with the new fields
+- [x] 17.12 New Home page (hero, search, famous universities, how it works, numbers)
+- [x] 17.13 About page in the navbar with useful content
+- [x] 17.14 Test everything again, update README
+- [x] 17.15 "Per page" selector (12 / 24 / 48), kept in the URL as `page_size`
 
-### 18. Bonus (only if time is left)
-- [ ] 18.1 Compare universities side by side
-- [ ] 18.2 Dark mode
-- [ ] 18.3 Backend tests in `backend/api/tests.py` / Vitest for hooks
+### 18. Deploy and finish
+- [ ] 18.1 Deploy frontend to Vercel with `VITE_API_URL`
+- [ ] 18.2 Add the Vercel URL to backend `CORS_ALLOWED_ORIGINS` on Render
+- [ ] 18.3 Test the full workflow on the live site (signup → browse → favorite → application → send → dashboard)
+- [ ] 18.4 Test PWA on the live site: install, offline, reconnect
+- [x] 18.5 Write `README.md`: description, setup, environment variables, data models, API list, features
+- [ ] 18.6 Fix bugs found during testing
+- [ ] 18.7 Wake up the backend before the defense, final commit and submit before 1:00 PM
+
+### 19. Bonus (only if time is left)
+- [ ] 19.1 Compare universities side by side
+- [ ] 19.2 Dark mode
+- [ ] 19.3 Backend tests in `backend/api/tests.py` / Vitest for hooks

@@ -69,12 +69,12 @@ export default function Profile() {
           ) : (
             <>
               <ActivityList
-                title="Applications"
+                title="My application"
                 icon="description"
                 count={activity.applications.length}
                 linkTo="/applications"
-                linkLabel="Manage"
-                emptyText="No applications yet."
+                linkLabel={activity.applications.length ? "Open" : "Create"}
+                emptyText="You have not created your application yet."
               >
                 {activity.applications.map((application) => (
                   <li key={application.id} className="activity-row">
