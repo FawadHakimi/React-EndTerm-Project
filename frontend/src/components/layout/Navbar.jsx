@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
 import useScrolled from "../../hooks/useScrolled";
+import useTheme from "../../hooks/useTheme";
 import Button from "../ui/Button";
 import Icon from "../ui/Icon";
 import UserMenu from "./UserMenu";
@@ -15,6 +16,8 @@ const links = [
 export default function Navbar({ isOnline = true }) {
   const scrolled = useScrolled(8);
   const { user } = useAuth();
+  const { resolved, toggleTheme } = useTheme();
+  const nextTheme = resolved === "dark" ? "light" : "dark";
 
   return (
     <header className={scrolled ? "topbar scrolled" : "topbar"}>
@@ -49,6 +52,15 @@ export default function Navbar({ isOnline = true }) {
           >
             <Icon name="search" size="lg" />
           </Link>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label={`Switch to ${nextTheme} mode`}
+            title={`Switch to ${nextTheme} mode`}
+            onClick={toggleTheme}
+          >
+            <Icon name={resolved === "dark" ? "light_mode" : "dark_mode"} size="lg" />
+          </button>
           <Link to="/favorites" className="icon-btn only-wide" aria-label="Favorites">
             <Icon name="favorite" size="lg" />
           </Link>

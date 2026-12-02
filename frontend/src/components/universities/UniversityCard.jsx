@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import Card from "../ui/Card";
+import CompareButton from "./CompareButton";
 import FavoriteButton from "./FavoriteButton";
 import Icon from "../ui/Icon";
 import {
@@ -54,6 +55,7 @@ export default function UniversityCard({ university }) {
         </h3>
         {/* .card-controls sits above the stretched link, so it stays clickable */}
         <div className="card-controls">
+          <CompareButton university={university} />
           <FavoriteButton university={university} />
         </div>
       </div>

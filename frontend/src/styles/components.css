@@ -1,35 +1,18 @@
-/* ---------- Icons (Material Symbols Rounded) ---------- */
+/* ---------- Icons (Phosphor, inline SVG; size follows font-size) ---------- */
 .icon {
-  --fill: 0;
-  --opsz: 20;
   display: inline-block;
   flex-shrink: 0;
-  font-family: "Material Symbols Rounded";
+  width: 1em;
+  height: 1em;
   font-size: 20px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-  direction: ltr;
-  user-select: none;
-  -webkit-font-smoothing: antialiased;
-  font-variation-settings: "FILL" var(--fill), "wght" 400, "GRAD" 0,
-    "opsz" var(--opsz);
-}
-
-.icon.filled {
-  --fill: 1;
+  vertical-align: -0.15em;
 }
 
 .icon-lg {
-  --opsz: 24;
   font-size: 24px;
 }
 
 .icon-xl {
-  --opsz: 24;
   font-size: 48px;
 }
 
@@ -1032,4 +1015,55 @@ textarea.field-input {
 
 .toast-success .icon {
   color: var(--blue-200);
+}
+
+/* ---------- Segmented control (e.g. Light / Dark / System) ---------- */
+.segmented {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+}
+
+.segmented-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 500 13px/18px var(--font-sans);
+  cursor: pointer;
+}
+
+.segmented-option .icon {
+  font-size: 18px;
+}
+
+.segmented-option:hover {
+  background: var(--bg-surface-subtle);
+}
+
+.segmented-option[aria-pressed="true"] {
+  background: var(--accent-tonal-bg);
+  color: var(--accent-on-tonal);
+}
+
+.profile-setting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.profile-setting h3 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
 }

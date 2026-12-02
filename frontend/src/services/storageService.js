@@ -4,7 +4,11 @@ const KEYS = {
   refresh: "kzhub.refresh",
   user: "kzhub.user",
   guestFavorites: "kzhub.guestFavorites",
+  theme: "kzhub.theme",
+  compare: "kzhub.compare",
 };
+
+const THEMES = ["light", "dark", "system"];
 
 function readRaw(key) {
   try {
@@ -80,6 +84,28 @@ const storageService = {
   },
   clearGuestFavorites() {
     removeRaw(KEYS.guestFavorites);
+  },
+
+  // Color theme chosen by the user: "light", "dark" or "system" (follow the device)
+  getTheme() {
+    const value = readRaw(KEYS.theme);
+    return THEMES.includes(value) ? value : "system";
+  },
+  setTheme(value) {
+    if (value === "system") removeRaw(KEYS.theme);
+    else writeRaw(KEYS.theme, value);
+  },
+
+  // Universities picked for comparison: [{ id, name }] (at most 3)
+  getCompareList() {
+    const list = this.getJSON(KEYS.compare, []);
+    return Array.isArray(list)
+      ? list.filter((item) => item && Number.isInteger(item.id) && typeof item.name === "string")
+      : [];
+  },
+  setCompareList(list) {
+    if (list.length) this.setJSON(KEYS.compare, list);
+    else removeRaw(KEYS.compare);
   },
 };
 

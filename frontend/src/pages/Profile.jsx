@@ -5,6 +5,7 @@ import ErrorMessage from "../components/ui/ErrorMessage";
 import Icon from "../components/ui/Icon";
 import Loader from "../components/ui/Loader";
 import StatusBadge from "../components/ui/StatusBadge";
+import ThemeSwitch from "../components/ui/ThemeSwitch";
 import useActivity from "../hooks/useActivity";
 import useAuth from "../hooks/useAuth";
 
@@ -56,6 +57,10 @@ export default function Profile() {
             <dt>Member since</dt>
             <dd>{longDate.format(new Date(user.date_joined))}</dd>
           </dl>
+          <div className="profile-setting">
+            <h3>Appearance</h3>
+            <ThemeSwitch />
+          </div>
           <Button variant="outlined" icon="logout" onClick={logout}>
             Log out
           </Button>

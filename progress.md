@@ -120,6 +120,7 @@
 - [ ] 18.7 Wake up the backend before the defense, final commit and submit before 1:00 PM
 
 ### 19. Bonus (only if time is left)
-- [ ] 19.1 Compare universities side by side
-- [ ] 19.2 Dark mode
+- [x] 19.1 Compare universities side by side (up to 3, floating bar, `/compare?ids=` shareable link, best value per row)
+- [x] 19.2 Dark mode (Light / Dark / System, saved on the device, no flash on load)
+- [x] 19.4 Cost calculator on the university page (program, housing, USD / KZT / EUR)
 - [ ] 19.3 Backend tests in `backend/api/tests.py` / Vitest for hooks

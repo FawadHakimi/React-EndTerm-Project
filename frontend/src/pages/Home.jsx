@@ -195,7 +195,7 @@ export default function Home() {
             <li key={step.title} className="card step">
               <div className="step-top">
                 <span className="step-icon">
-                  <Icon name={step.icon} />
+                  <Icon name={step.icon} weight="duotone" />
                 </span>
                 <span className="step-number">Step {index + 1}</span>
               </div>
@@ -218,7 +218,7 @@ export default function Home() {
           {features.map((feature) => (
             <div key={feature.title} className="feature">
               <span className="feature-icon">
-                <Icon name={feature.icon} />
+                <Icon name={feature.icon} weight="duotone" />
               </span>
               <div>
                 <h3>{feature.title}</h3>

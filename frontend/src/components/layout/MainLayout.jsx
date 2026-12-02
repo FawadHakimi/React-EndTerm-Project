@@ -5,6 +5,7 @@ import useOnlineStatus from "../../hooks/useOnlineStatus";
 import Icon from "../ui/Icon";
 import Loader from "../ui/Loader";
 import BottomNav from "./BottomNav";
+import CompareBar from "./CompareBar";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 
@@ -63,6 +64,7 @@ export default function MainLayout() {
         )
       )}
 
+      <CompareBar />
       <Footer />
       <BottomNav />
     </div>

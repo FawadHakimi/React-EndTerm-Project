@@ -76,7 +76,7 @@ export default function About() {
           {audience.map((item) => (
             <div key={item.title} className="card about-card">
               <span className="feature-icon">
-                <Icon name={item.icon} />
+                <Icon name={item.icon} weight="duotone" />
               </span>
               <h3>{item.title}</h3>
               <p className="muted">{item.text}</p>

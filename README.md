@@ -45,6 +45,8 @@ KBTU · JS Framework (React) · End-term project · Author: Fawad
 - Every value is kept in the URL (`/universities?city=Almaty&type=private&page=2`): refresh, the back button and shared links keep the same list.
 - The search waits 400 ms after typing stops (debounce). Old requests are cancelled with `AbortController`, and a request is only sent when a value really changes.
 - Details page with 8 key facts, description, website link (when there is one) and the list of programs. Invalid or unknown ids show "University not found".
+- **Cost calculator** on the details page: pick a program, where you will live (dormitory, rented room, with family) and a currency (USD, KZT, EUR). It shows tuition, housing and daily costs per year and for the whole program. Figures are estimates (`utils/costs.js`).
+- **Compare** up to 3 universities side by side. A compare button sits on every card and details page, and a bar at the bottom shows what is picked. `/compare?ids=33,1,34` shows tuition, estimated yearly cost, students, rank, languages, dormitory, scholarships and program counts, with the best value of each row highlighted. The link can be shared, and unknown ids are skipped with a message.
 
 **Accounts**
 - Signup and login with JWT. Passwords need 8+ characters, a number and a special character (checked in React **and** Django).
@@ -68,6 +70,9 @@ KBTU · JS Framework (React) · End-term project · Author: Fawad
 - 2 interactive breakdowns, by status and by city. Clicking a row opens the API-filtered list of those submissions, and the selection is kept in the URL.
 - The Profile page shows account information and recent activity.
 
+**Appearance**
+- Light, dark or system theme: a toggle in the navbar and a Light / Dark / System choice on the Profile page. The choice is saved on the device, and a small script in `index.html` applies it before React starts, so there is no white flash.
+
 **PWA**
 - Installable (manifest, icons, standalone), works offline for pages and universities already visited, dedicated offline page, online/offline indicator in the navbar.
 
@@ -78,6 +83,7 @@ KBTU · JS Framework (React) · End-term project · Author: Fawad
 | Part | Technology |
 |---|---|
 | Frontend | React 19, Vite 8, React Router 7, Context API, plain CSS (design tokens) |
+| Icons | [Phosphor Icons](https://phosphoricons.com) as inline SVG (regular, filled for active states, two-tone for large icons). `npm run icons` rebuilds `src/components/ui/iconPaths.js` from `scripts/build-icons.mjs`, keeping only the icons and styles the app uses |
 | PWA | vite-plugin-pwa (injectManifest) + Workbox |
 | Backend | Django 6, Django REST Framework, simplejwt, django-filter, django-cors-headers |
 | Database | PostgreSQL online (via `DATABASE_URL`), SQLite locally |
@@ -351,15 +357,17 @@ Each submission includes `university_name`, `university_city`, `program_name`, `
 **Rule:** components only show data and handle clicks. API calls, caching, data shaping and `localStorage` live in `services/` and `hooks/`. `localStorage` is used **only** in `services/storageService.js`.
 
 ### Pages (one file each)
-`Home`, `About`, `Login`, `Signup`, `Universities`, `UniversityDetails`, `Favorites`, `Applications`, `Dashboard`, `Profile`, `NotFound`.
+`Home`, `About`, `Login`, `Signup`, `Universities`, `UniversityDetails`, `Favorites`, `Compare`, `Applications`, `Dashboard`, `Profile`, `NotFound`.
 
-Routing uses a shared layout (navbar, footer, mobile bottom navigation), the nested route `/universities/:id`, a custom 404 page and protected routes. `UniversityDetails`, `Dashboard`, `Applications` and `Profile` load lazily (`React.lazy` + `Suspense`).
+Routing uses a shared layout (navbar, footer, mobile bottom navigation), the nested route `/universities/:id`, a custom 404 page and protected routes. `UniversityDetails`, `Compare`, `Dashboard`, `Applications` and `Profile` load lazily (`React.lazy` + `Suspense`).
 
 ### Global state (Context)
 | Context | Holds |
 |---|---|
 | `AuthProvider` | `user`, `loading`, `error`, `login`, `signup`, `logout`. Restores the session at start |
 | `FavoritesProvider` | Favorites for whoever is signed in (device list for guests, API list for users), merge on login, optimistic toggle |
+| `ThemeProvider` | `theme` (light / dark / system), the `resolved` theme (follows the system with `useSyncExternalStore`), `setTheme`, `toggleTheme` |
+| `CompareProvider` | Up to 3 universities picked for comparison (saved on the device): `toggleCompare`, `removeFromCompare`, `replaceCompare`, `clearCompare` |
 
 Local UI state (form values, open panels, selected rows) stays in components or in the URL.
 
@@ -373,6 +381,9 @@ Local UI state (form values, open panels, selected rows) stays in components or 
 | `useApplications` | Applications + submissions, create/update/delete/send, status polling |
 | `useActivity` | Calculated statistics for the Dashboard and Profile |
 | `useAuth` | Reads the auth context |
+| `useTheme`, `useCompare` | Read the theme and compare contexts |
+| `useComparison` | Compare page logic: ids from the URL (or the picked list), loads every university in parallel, builds the rows and finds the best value in each |
+| `useCostCalculator` | Cost calculator state (program, housing, currency) and the estimate |
 | `useOnlineStatus` | `true` / `false` from the browser's online/offline events |
 | `useValidatedForm` | Form values, per-field validation, server errors |
 
@@ -380,7 +391,7 @@ Local UI state (form values, open panels, selected rows) stays in components or 
 | Service | Job |
 |---|---|
 | `apiClient` | `fetch` wrapper: base URL, JWT header, shared token refresh, `ApiError` with status and field errors |
-| `authService`, `storageService` | Session tokens and the guest favorites (the only `localStorage` code) |
+| `authService`, `storageService` | Session tokens, guest favorites, theme and compare list (the only `localStorage` code) |
 | `cacheService` | Small in-memory cache for GET requests (1 min, max 50 entries). Cleared after every change (cache invalidation) and on login/logout |
 | `universityService`, `applicationService`, `submissionService`, `favoriteService` | One function per API call |
 

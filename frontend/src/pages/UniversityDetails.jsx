@@ -1,5 +1,7 @@
 import { Fragment } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
+import CompareButton from "../components/universities/CompareButton";
+import CostCalculator from "../components/universities/CostCalculator";
 import FavoriteButton from "../components/universities/FavoriteButton";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
@@ -94,6 +96,7 @@ export default function UniversityDetails() {
         </div>
 
         <div className="details-actions">
+          <CompareButton university={university} withLabel />
           <FavoriteButton university={university} withLabel />
           <Button variant="primary" icon="send" to={`/applications?university=${university.id}`}>
             Apply
@@ -120,6 +123,8 @@ export default function UniversityDetails() {
               )}
             </Card>
           )}
+
+          <CostCalculator key={university.id} university={university} />
 
           <Card as="section" aria-labelledby="programs-title">
             <h2 id="programs-title">
