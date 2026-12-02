@@ -2,6 +2,23 @@ import { request } from "./apiClient";
 import { clearCache, withCache } from "./cacheService";
 import { toQueryString } from "./universityService";
 
+/*
+  Data model: one application sent to one university (read only)
+
+  @typedef {Object} Submission            GET /api/submissions/
+  @property {number}  id
+  @property {number}  application
+  @property {string}  application_name
+  @property {number}  university
+  @property {string}  university_name
+  @property {string}  university_city
+  @property {?number} program            optional program at that university
+  @property {?string} program_name
+  @property {"submitted"|"under_review"|"accepted"|"rejected"} status
+  @property {string}  status_label       e.g. "Under review"
+  @property {string}  submitted_at
+*/
+
 // Statuses change over time on the server, so keep them only briefly
 const SUBMISSIONS_TTL_MS = 10 * 1000;
 

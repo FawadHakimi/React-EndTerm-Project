@@ -294,7 +294,7 @@
   color: var(--status-rejected-text);
 }
 
-/* ---------- Form fields (used from Step 10) ---------- */
+/* ---------- Form fields ---------- */
 .field {
   display: flex;
   flex-direction: column;

@@ -36,7 +36,7 @@ export default function App() {
           <Route path=":id" element={<UniversityDetails />} />
         </Route>
 
-        {/* Private pages (the real check is added in Step 10) */}
+        {/* Private pages: ProtectedRoute sends guests to /login and back */}
         <Route element={<ProtectedRoute />}>
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="applications" element={<Applications />} />

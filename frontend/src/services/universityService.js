@@ -1,6 +1,40 @@
 import { request } from "./apiClient";
 import { withCache } from "./cacheService";
 
+/*
+  Data models (returned by the Django API, see README "Data models")
+
+  @typedef {Object} University            GET /api/universities/  (list item)
+  @property {number}   id
+  @property {string}   name
+  @property {string}   city
+  @property {"state"|"private"|"national"} type
+  @property {number}   founded_year
+  @property {string[]} languages         e.g. ["Kazakh", "English"]
+  @property {number}   tuition_per_year  USD, approximate
+  @property {boolean}  has_dormitory
+  @property {boolean}  has_scholarships
+  @property {number}   students_count
+  @property {?number}  rank              1 = best-known, null if not ranked
+
+  @typedef {Object} Program
+  @property {number} id
+  @property {string} name
+  @property {"bachelor"|"master"} degree_level
+  @property {string} field_of_study
+  @property {string} language
+  @property {number} duration_years
+
+  @typedef {University & { website: string, description: string, programs: Program[] }} UniversityDetails
+                                          GET /api/universities/:id/
+
+  @typedef {Object} Page                  every list endpoint
+  @property {number} count               total results (all pages)
+  @property {?string} next
+  @property {?string} previous
+  @property {Array} results              the current page
+*/
+
 const FILTER_OPTIONS_TTL_MS = 10 * 60 * 1000; // cities and languages rarely change
 
 // Turns { city: "Almaty", page: 2, search: "" } into "city=Almaty&page=2".

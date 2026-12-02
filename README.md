@@ -15,7 +15,7 @@ KBTU · JS Framework (React) · End-term project · Author: Fawad
 
 | | URL |
 |---|---|
-| Frontend (Vercel) | _added after deployment_ |
+| Frontend (Vercel) | https://kz-applications-hub.vercel.app |
 | Backend API (Render) | https://react-endterm-project-api.onrender.com/api/ |
 
 > The free Render server sleeps when unused. The first request after a while can take ~30-60 s.

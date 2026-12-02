@@ -1,6 +1,18 @@
 import { request } from "./apiClient";
 import storageService from "./storageService";
 
+/*
+  Data model
+
+  @typedef {Object} Favorite              GET /api/favorites/  (signed in)
+  @property {number} id
+  @property {import("./universityService").University} university
+  @property {string} created_at
+
+  Guests: only university card data is kept on the device (storageService),
+  and it is merged into the account on login (POST /api/favorites/sync/).
+*/
+
 // The API returns [{ id, university: {...}, created_at }].
 // The app only needs the university objects.
 function toUniversities(favorites) {

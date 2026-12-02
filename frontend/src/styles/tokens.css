@@ -138,7 +138,7 @@
     sans-serif;
 }
 
-/* Manual theme override (used by the Profile page later) */
+/* Manual theme override (navbar toggle and the Profile page) */
 :root[data-theme="light"] {
   color-scheme: light;
 }
