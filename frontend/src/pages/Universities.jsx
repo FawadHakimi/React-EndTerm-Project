@@ -67,9 +67,10 @@ export default function Universities() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // "Showing 1–12 of 130" (or a short status while there are no results)
+  // "Showing 1–12 of 130" (or a short status while there are no results).
+  // On an error the message below the toolbar explains it, so this stays empty.
   function rangeText() {
-    if (list.error) return "No results to show";
+    if (list.error) return "";
     if (!list.hasLoaded) return "Loading universities...";
     if (list.count === 0) return "0 universities";
     const first = (list.page - 1) * list.pageSize + 1;
@@ -162,7 +163,7 @@ export default function Universities() {
           <h1>Universities</h1>
           <p className="muted" aria-live="polite">
             {list.error
-              ? "No results to show"
+              ? ""
               : list.hasLoaded
                 ? `${formatNumber(list.count)} ${list.count === 1 ? "university" : "universities"} found`
                 : "Loading universities..."}

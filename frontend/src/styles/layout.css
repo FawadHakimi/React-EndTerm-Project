@@ -97,8 +97,31 @@
   align-items: center;
   gap: var(--space-2);
   color: var(--text-primary);
+  min-width: 0;
   font: 500 18px/24px var(--font-sans);
   text-decoration: none;
+}
+
+/* Keep the name on one line; on very narrow phones it is cut with "..." */
+.brand > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Narrow phones: tighter spacing so the full name fits next to the icons */
+@media (max-width: 399px) {
+  .brand {
+    font-size: 15px;
+  }
+
+  .topbar-inner {
+    gap: var(--space-2);
+  }
+
+  .topbar .topbar-actions {
+    gap: 2px;
+  }
 }
 
 .brand-mark {
@@ -215,6 +238,25 @@
 
 .offline-chip .icon {
   font-size: 18px;
+}
+
+/* Phones: the top bar is full, so show only the icon. The word stays for
+   screen readers (same technique as .visually-hidden). */
+@media (max-width: 599px) {
+  .offline-chip {
+    justify-content: center;
+    width: 32px;
+    padding: 0;
+  }
+
+  .offline-chip-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* ---------- Footer ---------- */
@@ -697,7 +739,7 @@
 
 .uni-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   align-items: start;
 }
@@ -827,7 +869,7 @@
 
 @media (min-width: 840px) {
   .uni-layout {
-    grid-template-columns: 272px 1fr;
+    grid-template-columns: 272px minmax(0, 1fr);
   }
 
   /* Wide screens: the filters stay on the left and scroll on their own,
@@ -868,7 +910,7 @@
 
 .filters-range {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-3);
 }
 
@@ -1141,14 +1183,14 @@
 
 .details-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   align-items: start;
 }
 
 @media (min-width: 1000px) {
   .details-layout {
-    grid-template-columns: 1fr 340px;
+    grid-template-columns: minmax(0, 1fr) 340px;
   }
 
   .details-facts {
@@ -1473,7 +1515,7 @@
 /* GPA + its scale side by side */
 .app-form-pair {
   display: grid;
-  grid-template-columns: 1fr 140px;
+  grid-template-columns: minmax(0, 1fr) 140px;
   gap: var(--space-3);
   align-items: start;
 }
@@ -1486,13 +1528,13 @@
 
 .app-form-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
 @media (min-width: 600px) {
   .app-form-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -1565,7 +1607,7 @@
 
 .send-row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-2) var(--space-3);
   padding-block: var(--space-3);
@@ -1595,7 +1637,7 @@
 
 @media (min-width: 840px) {
   .send-row {
-    grid-template-columns: 1fr 320px auto;
+    grid-template-columns: minmax(0, 1fr) 320px auto;
   }
 
   .send-row-program {
@@ -1844,7 +1886,7 @@
 /* ---------- Profile ---------- */
 .profile-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   align-items: start;
   margin-top: var(--space-6);
@@ -1852,7 +1894,7 @@
 
 @media (min-width: 900px) {
   .profile-layout {
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: 340px minmax(0, 1fr);
   }
 }
 
@@ -1961,7 +2003,7 @@
 
 .calc-inputs {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
@@ -1999,6 +2041,7 @@
   color: var(--text-primary);
   font-weight: 500;
   text-align: right;
+  white-space: nowrap;
 }
 
 /* Three parts from the palette: dark blue, light blue, gray */

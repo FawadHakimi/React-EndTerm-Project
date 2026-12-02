@@ -42,7 +42,7 @@ export default function Navbar({ isOnline = true }) {
           {!isOnline && (
             <span className="offline-chip" role="status" title="Offline: showing saved data">
               <Icon name="cloud_off" />
-              <span>Offline</span>
+              <span className="offline-chip-label">Offline</span>
             </span>
           )}
           <Link
