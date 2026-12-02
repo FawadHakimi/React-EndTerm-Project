@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
+import GoogleSignInButton from "../components/auth/GoogleSignInButton";
 import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon";
 import TextField from "../components/ui/TextField";
@@ -65,6 +66,8 @@ export default function Login() {
       <section className="auth-card" aria-labelledby="login-title">
         <h1 id="login-title">Sign in</h1>
         <p className="muted">Welcome back. Sign in to see your applications.</p>
+
+        <GoogleSignInButton />
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           {error && (

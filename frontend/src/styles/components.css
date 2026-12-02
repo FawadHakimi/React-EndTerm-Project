@@ -497,6 +497,47 @@ textarea.field-input {
   width: 100%;
 }
 
+/* ---------- Google sign-in ---------- */
+.google-signin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.google-signin + .auth-form {
+  margin-top: 0;
+}
+
+.google-btn {
+  gap: var(--space-3);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.google-mark {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--text-muted);
+  font: 400 13px/18px var(--font-sans);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-hairline);
+}
+
 /* ---------- User menu ---------- */
 .user-menu {
   position: relative;

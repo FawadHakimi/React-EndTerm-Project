@@ -50,6 +50,7 @@ KBTU · JS Framework (React) · End-term project · Author: Fawad
 
 **Accounts**
 - Signup and login with JWT. Passwords need 8+ characters, a number and a special character (checked in React **and** Django).
+- **Continue with Google** (Firebase Authentication). The first Google sign-in creates the account; an existing account with the same email simply signs in. Django checks the Firebase ID token itself (Google's public keys, project id, issuer, expiry, verified email) and returns the same JWT session as a normal login. See [Google sign-in setup](#google-sign-in-setup-firebase).
 - The session survives a page refresh. The access token is refreshed automatically, and several failed requests share one refresh call.
 - Protected pages (Dashboard, Applications, Profile) send guests to Login and back afterwards.
 - Every private query is filtered by `request.user`, so users never see each other's data.
@@ -138,6 +139,7 @@ python manage.py runserver
 
 Without `DATABASE_URL`, the backend uses a local `db.sqlite3` file.
 Optional: `python manage.py createsuperuser` to use the Django admin at `/admin/`.
+Tests: `python manage.py test api` (Google sign-in endpoint and token checks).
 
 ### 2. Frontend (http://localhost:5173)
 
@@ -146,16 +148,19 @@ cd frontend
 npm install
 ```
 
-Create `frontend/.env.local`:
+Point the frontend at your local backend. Create `frontend/.env.localapi.local`:
 
 ```
 VITE_API_URL=http://127.0.0.1:8000/api
 ```
 
+(`frontend/.env.local` can keep the deployed API URL; `npm run dev` uses that one.)
+
 Then:
 
 ```bash
-npm run dev          # development server
+npm run dev:local    # development server using the LOCAL backend (127.0.0.1:8000)
+npm run dev          # development server using the API in .env.local (e.g. the deployed one)
 npm run build        # production build (also builds the service worker)
 npm run preview      # serve the build: needed to test the PWA / offline mode
 npm run lint         # oxlint
@@ -177,12 +182,27 @@ The service worker only runs in the built app (`build` + `preview`, or the deplo
 | `ALLOWED_HOSTS` | no | `127.0.0.1,localhost` | Extra hostnames, comma separated |
 | `CORS_ALLOWED_ORIGINS` | online: yes | `https://your-app.vercel.app` | Frontend origins allowed to call the API (default: `http://localhost:5173,http://127.0.0.1:5173`) |
 | `RENDER_EXTERNAL_HOSTNAME` | set by Render | - | Added to `ALLOWED_HOSTS` automatically |
+| `FIREBASE_PROJECT_ID` | for Google sign-in | `kz-applications-hub` | Firebase project id used to check Google sign-in tokens. Empty = Google sign-in off |
 
 ### Frontend (`frontend/.env.local` locally, Vercel dashboard online)
 
 | Name | Example | Purpose |
 |---|---|---|
 | `VITE_API_URL` | `https://react-endterm-project-api.onrender.com/api` | Base URL of the API (no trailing slash) |
+| `VITE_FIREBASE_API_KEY` | `AIza...` | Firebase web app config (public, not a secret). All four needed to show the Google button |
+| `VITE_FIREBASE_AUTH_DOMAIN` | `kz-applications-hub.firebaseapp.com` | |
+| `VITE_FIREBASE_PROJECT_ID` | `kz-applications-hub` | Must match `FIREBASE_PROJECT_ID` on the backend |
+| `VITE_FIREBASE_APP_ID` | `1:1234:web:abcd` | |
+
+### Google sign-in setup (Firebase)
+
+1. In the [Firebase console](https://console.firebase.google.com/), create a project (Google Analytics is not needed).
+2. **Build > Authentication > Get started > Sign-in method**: enable **Google** and choose a support email.
+3. **Authentication > Settings > Authorized domains**: `localhost` is there already; add your Vercel domain (e.g. `your-app.vercel.app`).
+4. **Project settings > General > Your apps**: add a **Web app** and copy `apiKey`, `authDomain`, `projectId` and `appId` into the `VITE_FIREBASE_*` variables (`frontend/.env.localapi.local` for local work, Vercel for production).
+5. Set `FIREBASE_PROJECT_ID` to the same project id in `backend/.env` and on Render.
+
+No service account or secret key is needed: the backend only uses the project id and Google's public keys.
 
 ---
 
@@ -266,6 +286,7 @@ Lists are paginated: `?page=2&page_size=12` (max 100) and return `{ count, next,
 |---|---|---|---|
 | POST | `/auth/signup/` | - | `{ email, first_name?, password, password_confirm }` → `201 { user, access, refresh }` |
 | POST | `/auth/login/` | - | `{ email, password }` → `{ user, access, refresh }` |
+| POST | `/auth/google/` | - | `{ id_token }` (Firebase ID token) → `201 { user, access, refresh, created: true }` the first time, `200 { ..., created: false }` after. `401` invalid token, `503` Google sign-in not set up |
 | POST | `/auth/refresh/` | - | `{ refresh }` → `{ access }` |
 | GET | `/auth/me/` | yes | → `{ id, email, first_name, date_joined }` |
 
@@ -421,14 +442,14 @@ Made with `vite-plugin-pwa` in **injectManifest** mode: the service worker is ou
 
 ### Backend on Render
 1. Create a PostgreSQL database and a **Web Service** from the `backend` folder.
-2. Set the environment variables: `SECRET_KEY`, `DEBUG=False`, `DATABASE_URL`, `CORS_ALLOWED_ORIGINS=https://<your-app>.vercel.app`.
+2. Set the environment variables: `SECRET_KEY`, `DEBUG=False`, `DATABASE_URL`, `CORS_ALLOWED_ORIGINS=https://<your-app>.vercel.app`, and `FIREBASE_PROJECT_ID` for Google sign-in.
 3. Example commands:
    - Build: `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate && python manage.py seed_data`
    - Start: `gunicorn config.wsgi`
 
 ### Frontend on Vercel
 1. Import the repository and set **Root Directory** to `frontend` (framework: Vite).
-2. Set `VITE_API_URL=https://react-endterm-project-api.onrender.com/api`.
+2. Set `VITE_API_URL=https://react-endterm-project-api.onrender.com/api` and the four `VITE_FIREBASE_*` variables.
 3. Deploy. `vercel.json` sends every route to `index.html`, so deep links like `/universities/22` work.
 4. Add the Vercel URL to `CORS_ALLOWED_ORIGINS` on Render.
 

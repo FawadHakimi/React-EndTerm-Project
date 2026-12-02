@@ -1,3 +1,4 @@
+from django.conf import settings
 from rest_framework import viewsets
 from rest_framework.decorators import action, api_view
 from rest_framework.exceptions import ValidationError
@@ -8,6 +9,12 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView
 
 from .filters import SubmissionFilter, UniversityFilter
+from .google_auth import (
+    GoogleTokenError,
+    GoogleUnavailableError,
+    get_or_create_google_user,
+    verify_google_id_token,
+)
 from .models import Application, Favorite, Program, Submission, University
 from .serializers import (
     ApplicationSerializer,
@@ -15,6 +22,7 @@ from .serializers import (
     FavoriteCreateSerializer,
     FavoriteSerializer,
     FavoriteSyncSerializer,
+    GoogleLoginSerializer,
     SendApplicationSerializer,
     SignupSerializer,
     SubmissionSerializer,
@@ -53,6 +61,46 @@ class SignupView(APIView):
 
 class LoginView(TokenObtainPairView):
     serializer_class = EmailTokenObtainPairSerializer
+
+
+class GoogleLoginView(APIView):
+    """
+    POST {"id_token": "<Firebase ID token>"} -> same answer as signup/login.
+    Creates the account on the first Google sign-in (201), signs in after (200).
+    """
+
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        if not settings.FIREBASE_PROJECT_ID:
+            return Response(
+                {"detail": "Google sign-in is not set up on this server."}, status=503
+            )
+
+        serializer = GoogleLoginSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        try:
+            profile = verify_google_id_token(serializer.validated_data["id_token"])
+        except GoogleUnavailableError as exc:
+            return Response({"detail": str(exc)}, status=503)
+        except GoogleTokenError as exc:
+            return Response({"detail": str(exc)}, status=401)
+
+        user, created = get_or_create_google_user(profile["email"], profile["name"])
+        if not user.is_active:
+            return Response({"detail": "This account is disabled."}, status=403)
+
+        refresh = RefreshToken.for_user(user)
+        return Response(
+            {
+                "user": UserSerializer(user).data,
+                "access": str(refresh.access_token),
+                "refresh": str(refresh),
+                "created": created,
+            },
+            status=201 if created else 200,
+        )
 
 
 class MeView(APIView):

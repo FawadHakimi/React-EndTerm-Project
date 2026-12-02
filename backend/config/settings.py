@@ -114,6 +114,10 @@ SIMPLE_JWT = {
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
 }
 
+# Google sign-in (Firebase Authentication). Only the project id is needed to
+# check Firebase ID tokens; leave it empty to turn Google sign-in off.
+FIREBASE_PROJECT_ID = os.getenv("FIREBASE_PROJECT_ID", "").strip()
+
 CORS_ALLOWED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
