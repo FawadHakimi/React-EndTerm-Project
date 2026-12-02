@@ -16,7 +16,7 @@ function subscribe(onChange) {
 const getSystemDark = () => window.matchMedia(darkQuery).matches;
 
 // Browser bar color (Android, installed app) for each theme
-const BAR_COLORS = { light: "#FFFFFF", dark: "#1F2329" };
+const BAR_COLORS = { light: "#FFFFFF", dark: "#172027" };
 
 /*
   theme    = what the user chose: "light", "dark" or "system"

@@ -285,7 +285,7 @@
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(circle at 1px 1px, light-dark(rgba(11, 87, 208, 0.08), rgba(168, 199, 250, 0.08)) 1px, transparent 0) 0 0 / 22px 22px,
+    radial-gradient(circle at 1px 1px, light-dark(rgba(16, 96, 144, 0.09), rgba(133, 185, 214, 0.08)) 1px, transparent 0) 0 0 / 22px 22px,
     radial-gradient(ellipse 70% 60% at 50% 0%, var(--accent-tonal-bg), transparent 70%),
     var(--bg-surface);
   text-align: center;

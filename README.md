@@ -83,7 +83,7 @@ KBTU · JS Framework (React) · End-term project · Author: Fawad
 | Part | Technology |
 |---|---|
 | Frontend | React 19, Vite 8, React Router 7, Context API, plain CSS (design tokens) |
-| Icons | [Phosphor Icons](https://phosphoricons.com) as inline SVG (regular, filled for active states, two-tone for large icons). `npm run icons` rebuilds `src/components/ui/iconPaths.js` from `scripts/build-icons.mjs`, keeping only the icons and styles the app uses |
+| Icons | [Iconsax](https://iconsax.io) (MIT, via `iconsax-react`) as inline SVG: Linear by default, Bold for active states, Bulk (two-tone) for large icons. `npm run icons` rebuilds `src/components/ui/iconPaths.js` from `scripts/build-icons.mjs`, keeping only the icons and styles the app uses |
 | PWA | vite-plugin-pwa (injectManifest) + Workbox |
 | Backend | Django 6, Django REST Framework, simplejwt, django-filter, django-cors-headers |
 | Database | PostgreSQL online (via `DATABASE_URL`), SQLite locally |
